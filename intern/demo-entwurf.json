@@ -682,9 +682,58 @@
   {
    "key": "schluss",
    "group": "Schluss",
-   "label": "Schluss und Unterschrift",
-   "rows": 8,
-   "text": "Haben Sie Fragen, Anregungen oder eine eigene Studie für die Rubrik Studiengesuche? Schreiben Sie uns gern. Die nächste Ausgabe erscheint im April 2027.\n\nMit kollegialen Grüßen\n\nProf. Dr. med. Sarah Ettinger, Pius-Hospital Oldenburg, sarah.ettinger@pius-hospital.de\nPD Alexander Milstrey, Universitätsklinikum Münster, Klinik für Unfall-, Hand- und Wiederherstellungschirurgie, Alexander.Milstrey@ukmuenster.de\nProf. Dr. med. Sebastian Baumbach, OrthoPlus München / LMU München, s.baumbach@orthoplus-muc.de\n\nfür den Arbeitskreis Wissenschaft der D.A.F."
+   "label": "Schluss",
+   "rows": 4,
+   "text": "Haben Sie Fragen, Anregungen oder eine eigene Studie für die Rubrik Studiengesuche? Schreiben Sie uns gern. Die nächste Ausgabe erscheint im April 2027.\n\nMit kollegialen Grüßen"
+  },
+  {
+   "key": "u1.name",
+   "group": "Schluss",
+   "label": "Name mit Titel",
+   "rows": 1,
+   "text": "Prof. Dr. med. Sarah Ettinger"
+  },
+  {
+   "key": "u1.info",
+   "group": "Schluss",
+   "label": "Klinik und E-Mail",
+   "rows": 2,
+   "text": "Pius-Hospital Oldenburg\nsarah.ettinger@pius-hospital.de"
+  },
+  {
+   "key": "u2.name",
+   "group": "Schluss",
+   "label": "Name mit Titel",
+   "rows": 1,
+   "text": "PD Alexander Milstrey"
+  },
+  {
+   "key": "u2.info",
+   "group": "Schluss",
+   "label": "Klinik und E-Mail",
+   "rows": 2,
+   "text": "Universitätsklinikum Münster, Klinik für Unfall-, Hand- und Wiederherstellungschirurgie\nAlexander.Milstrey@ukmuenster.de"
+  },
+  {
+   "key": "u3.name",
+   "group": "Schluss",
+   "label": "Name mit Titel",
+   "rows": 1,
+   "text": "Prof. Dr. med. Sebastian Baumbach"
+  },
+  {
+   "key": "u3.info",
+   "group": "Schluss",
+   "label": "Klinik und E-Mail",
+   "rows": 2,
+   "text": "OrthoPlus München / LMU München\ns.baumbach@orthoplus-muc.de"
+  },
+  {
+   "key": "ende",
+   "group": "Schluss",
+   "label": "Schlusszeile",
+   "rows": 1,
+   "text": "für den Arbeitskreis Wissenschaft der D.A.F."
   }
  ]
 }

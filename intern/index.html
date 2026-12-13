@@ -280,6 +280,7 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding
 @media(max-width:600px){.nlpap dl{grid-template-columns:minmax(0,1fr)}.nlpap dd{margin-bottom:6px}.nlbody{padding:4px 16px 20px}.nlhead{padding:14px 16px}}
 .nlp{white-space:pre-wrap;line-height:1.6}
 .nlh3{font-size:17px;font-weight:700;color:var(--ink);margin:16px 0 2px}
+.nlsig{margin-top:14px}.nlsn{font-weight:700}.nlend{font-style:italic;margin-top:14px}
 .nlsec .cm{margin-top:4px}
 .nll{white-space:pre-wrap}
 .edw{display:block;position:relative}
@@ -594,7 +595,7 @@ const SEC = {intro:"", news:"News aus dem Arbeitskreis", studien:"Studiengesuche
 const CATN = {A:"Orthopädische Paper", B:"Traumatologische Paper", C:"Meistzitierte Paper 2025"};
 const LINE = [["kern","Kernaussage"],["methodik","Methodik"],["ergebnisse","Ergebnisse"],["einordnung","Einordnung für die Praxis"],["vergleich","Vergleichbare Studien"],["findings","Key Findings"],["neu","Was ist neu"],["relevanz","Relevanz für den Alltag"]];
 const PHOLD = {intro:"Einleitung schreiben …", news:"Neuigkeiten aus dem Arbeitskreis schreiben …", studien:"Studiengesuche eintragen …", schluss:"Schlusssatz schreiben …"};
-const multi = k => ["intro","news","studien","schluss","pintro"].includes(k) || /^n\d+\.text$/.test(k);
+const multi = k => ["intro","news","studien","schluss","pintro"].includes(k) || /^(n\d+\.text|u\d+\.info)$/.test(k);
 let roDraft = false;
 const edText = el => el.innerText.replace(/ /g," ").replace(/\n+$/,"");
 async function loadDraft(quiet){
@@ -642,7 +643,7 @@ function renderDraft(quiet){
           <p class="nlcite">${esc(p.group.split(" · ").slice(1).join(" · "))}${p.link?` · <a href="${esc(safeUrl(p.link))}" target="_blank" rel="noopener">Zum Paper ↗</a>`:""}</p>
           <dl>${LINE.filter(([k])=>p.f[k]).map(([k,l])=>`<dt>${l}</dt><dd>${ed(p.f[k],"span","nll")}</dd>`).join("")}</dl>
           ${cmts(p.group)}</article>`).join(""); }).join("")) : "",
-    schluss: by("schluss") ? sec("schluss", ed(by("schluss"),"div","nlp"), by("schluss").group) : "",
+    schluss: by("schluss") ? sec("schluss", ed(by("schluss"),"div","nlp") + numbered("u").map(i => `<div class="nlsig">${by(`u${i}.name`)?ed(by(`u${i}.name`),"div","nlsn"):""}${by(`u${i}.info`)?ed(by(`u${i}.info`),"div","nlp"):""}</div>`).join("") + (by("ende")?ed(by("ende"),"div","nlp nlend"):""), by("schluss").group) : "",
   };
   $("redBody").classList.toggle("ro", roDraft);
   $("redBody").innerHTML = `<div class="nl"><header class="nlhead"><div><b>D.A.F.</b> · Arbeitskreis Wissenschaft</div><div class="nlis">Newsletter ${esc(me.round||DATA.meta.round||"")}</div></header><div class="nlbody">${ORDER.map(k=>parts[k]).join("")}</div></div>`;
@@ -882,7 +883,9 @@ function newsletterDocx(){
     ["A","B","C"].forEach(c => { const ps = papers.filter(p => p.id[0] === c); if (!ps.length) return;
       body.push(P(run(CATN[c]), "Heading3"));
       ps.forEach((p, i) => body.push(P(run(`${i + 1}. `, {b:1}) + run(p.f.titel || "", {b:1}) + br + run(p.cite.replace(/, /, " · ")) + br + run(p.f.kern || "") + br + run("Zusammenfassung: ") + link(`${PUB}?r=${slug}#${p.id}`, `${PUB}?r=${slug}#${p.id}`), "Eintrag"))); }); }
-  if (has("schluss")) body.push(P(run("Zum Schluss"), "Heading2"), text(val("schluss")));
+  if (has("schluss")) { body.push(P(run("Zum Schluss"), "Heading2"), text(val("schluss")));
+    for (let i = 1; has(`u${i}.name`); i++) body.push(P(run(val(`u${i}.name`), {b:1}) + val(`u${i}.info`).split("\n").filter(Boolean).map(l => br + (/^\S+@\S+$/.test(l.trim()) ? link("mailto:" + l.trim(), l.trim()) : run(l))).join("")));
+    if (has("ende")) body.push(P(run(val("ende"), {i:1}))); }
   const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
   const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${body.join("")}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
   const H = (id, name, sz, color, lvl) => `<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${name}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="${lvl ? 240 : 0}" w:after="80"/><w:outlineLvl w:val="${lvl}"/></w:pPr><w:rPr><w:b/><w:color w:val="${color}"/><w:sz w:val="${sz}"/></w:rPr></w:style>`;

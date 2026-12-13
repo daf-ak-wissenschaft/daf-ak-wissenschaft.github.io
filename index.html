@@ -138,15 +138,18 @@ form.card label.consent{display:flex;gap:10px;align-items:flex-start;margin-top:
 .step.on .wer{color:#dce9f7}
 .step ul{margin:10px 0 0;padding-left:18px;font-size:16px}
 .step li{margin:4px 0}
+.step .mehr{display:inline-block;margin-top:10px;font-size:15px;font-weight:600;color:var(--blue)}
+.vl{margin:8px 0 0;padding-left:20px;font-size:16px}.krit p.vt{margin-top:10px}.vl li{margin:4px 0}
+#vorauswahl:focus{outline:none}
 .step .fuss{border-top:1px solid var(--line);margin-top:12px;padding-top:8px;font-size:14px;color:var(--mute)}
 .step.on .fuss{border-color:rgba(255,255,255,.3);color:#dce9f7}
-.krit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.krit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.krit.k2{grid-template-columns:repeat(2,minmax(0,1fr))}.krit:empty{display:none}
 .krit .card{margin:0}
 .krit h3,.jour h3{font-size:19px;font-weight:600;margin:0 0 6px}
 .krit p{margin:0;font-size:16px}
 .jour p{margin:4px 0 12px;font-size:16px}
 .stand{color:var(--mute);font-size:14px;text-align:center;margin-top:18px}
-@media(max-width:900px){.flow,.krit{grid-template-columns:1fr}}
+@media(max-width:900px){.flow,.krit,.krit.k2{grid-template-columns:1fr}}
 /* Footer wie D.A.F.: hellblau, drei Spalten */
 footer{background:var(--sky);border-top:1px solid var(--line);margin-top:30px;padding:34px 0 40px;font-size:16px}
 footer .cols{display:grid;grid-template-columns:1.2fr 1.4fr 1fr;gap:24px}
@@ -232,11 +235,15 @@ nav.tabs .ts{display:none}
     <h2 class="sec">Ablauf in sechs Schritten</h2>
     <ol class="flow" id="m-flow" aria-label="Ablauf"></ol>
   </div></section>
-  <section class="band"><div class="wrap">
-    <h2 class="sec">Kriterien</h2>
-    <div class="krit" id="m-krit"></div>
+  <section class="band" id="vorauswahl" tabindex="-1"><div class="wrap">
+    <h2 class="sec" id="v-titel">Vorauswahl im Detail</h2>
+    <p class="sub" id="v-intro"></p>
+    <div class="krit k2" id="v-blocks"></div>
     <div class="card jour" id="m-jour"></div>
-    <h2 class="sec" style="margin-top:34px">Grundsätze</h2>
+  </div></section>
+  <section class="band sky"><div class="wrap">
+    <div class="krit" id="m-krit"></div>
+    <h2 class="sec">Grundsätze</h2>
     <div class="card"><ul id="m-grund" style="margin:0;padding-left:20px"></ul></div>
     <p class="stand" id="m-stand"></p>
   </div></section>
@@ -323,6 +330,7 @@ function toTop(){ scrollTo({top:0, left:0, behavior:"instant"}); }
 function route(){
   const h = decodeURIComponent(location.hash.slice(1));
   if (h in TOP) { showTab(TOP[h]); toTop(); return; }
+  if (h === "vorauswahl") { showTab("methodik"); const v = $("vorauswahl"); v.scrollIntoView({behavior:"instant"}); v.focus({preventScroll:true}); return; }
   if (h === "neu") { showTab("gesuche"); $("neu").scrollIntoView({behavior:"instant"}); return; }
   showTab("picks");
   const t = document.getElementById(h);
@@ -403,8 +411,13 @@ async function loadMethodik(){
   if (!M) { try { M = await fetch("methodik.json", {cache:"no-cache"}).then(r => r.json()); } catch(e) { return; } }
   $("m-titel").textContent = M.titel;
   $("m-intro").textContent = M.einleitung;
-  $("m-flow").innerHTML = M.schritte.map((s,i) => `<li class="step${s.hervor ? " on" : ""}"><div class="num">${i+1}</div><h3>${esc(s.titel)}</h3><p class="wer">${esc(s.wer)}</p><ul>${s.punkte.map(p => `<li>${esc(p)}</li>`).join("")}</ul>${s.fuss ? `<div class="fuss">${esc(s.fuss)}</div>` : ""}</li>`).join("");
-  $("m-krit").innerHTML = M.kriterien.map(k => `<div class="card"><h3>${esc(k.titel)}</h3><p>${esc(k.text)}</p></div>`).join("");
+  $("m-flow").innerHTML = M.schritte.map((s,i) => `<li class="step"><div class="num">${i+1}</div><h3>${esc(s.titel)}</h3><p class="wer">${esc(s.wer)}</p><ul>${s.punkte.map(p => `<li>${esc(p)}</li>`).join("")}</ul>${s.mehr ? `<a class="mehr" href="#${esc(s.mehr.ziel)}">${esc(s.mehr.text)} ↓</a>` : ""}${s.fuss ? `<div class="fuss">${esc(s.fuss)}</div>` : ""}</li>`).join("");
+  const V = M.vorauswahl;
+  if (V) {
+    $("v-titel").textContent = V.titel; $("v-intro").textContent = V.einleitung;
+    $("v-blocks").innerHTML = V.bloecke.map(b => `<div class="card"><h3>${esc(b.titel)}</h3>${b.liste ? `<${b.nummeriert ? "ol" : "ul"} class="vl">${b.liste.map(x => `<li>${esc(x)}</li>`).join("")}</${b.nummeriert ? "ol" : "ul"}>` : ""}${b.text ? `<p${b.liste ? ' class="vt"' : ""}>${esc(b.text)}</p>` : ""}</div>`).join("");
+  }
+  $("m-krit").innerHTML = (M.kriterien||[]).map(k => `<div class="card"><h3>${esc(k.titel)}</h3><p>${esc(k.text)}</p></div>`).join("");
   $("m-jour").innerHTML = `<h3>Durchsuchte Journale (${M.journale.reduce((n,g) => n + g.liste.length, 0)})</h3>` + M.journale.map(g => `<p><b>${esc(g.gruppe)}:</b> ${g.liste.map(esc).join(", ")}</p>`).join("");
   $("m-grund").innerHTML = M.grundsaetze.map(x => `<li>${esc(x)}</li>`).join("");
   $("m-stand").textContent = `Methodik Version ${M.version}, Stand ${M.stand}`;

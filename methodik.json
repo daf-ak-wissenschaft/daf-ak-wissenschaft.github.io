@@ -1,37 +1,160 @@
 {
- "version": "1.3",
- "stand": "10.12.2026",
+ "version": "1.4",
+ "stand": "13.12.2026",
  "titel": "So entsteht die Auswahl",
  "einleitung": "Einmal pro Quartal wählt der Arbeitskreis zwölf aktuelle Arbeiten aus: je vier aus Orthopädie, Traumatologie und den meistzitierten Arbeiten des Vorjahres. Der Ablauf folgt einem festen, schriftlich dokumentierten Protokoll.",
  "schritte": [
-  {"titel": "Literatursuche", "wer": "KI-gestützt nach festem Protokoll",
-   "punkte": ["PubMed, die letzten drei vollen Monate", "24 Fachjournale (Liste unten)", "Meistzitierte Arbeiten des Vorjahres (OpenAlex)", "Vorauswahl nach klinischer Relevanz und Studienqualität"],
-   "fuss": "30 Kandidaten und eine Warteliste"},
-  {"titel": "Prüfung", "wer": "Kernteam",
-   "punkte": ["Kandidaten und Warteliste werden verblindet geprüft", "Ungeeignete Arbeiten fallen heraus, wenn 2 von 3 zustimmen", "Ersatz kommt von der Warteliste"],
-   "fuss": "1–2 Tage"},
-  {"titel": "Abstimmung", "wer": "Alle Mitglieder des Arbeitskreises", "hervor": true,
-   "punkte": ["Je Kategorie werden 4 Arbeiten gewählt", "Abstract und Volltext sind direkt verlinkt", "Verblindet, bis zur Frist änderbar"],
-   "fuss": "ca. 1 Woche"},
-  {"titel": "Auswertung", "wer": "automatisch",
-   "punkte": ["Je Kategorie die 4 Arbeiten mit den meisten Stimmen", "Bei Gleichstand entscheidet eine jedes Quartal wechselnde Stichentscheid-Gruppe aus drei Mitgliedern, danach der Rang der Vorauswahl"],
-   "fuss": "nach Fristende"},
-  {"titel": "Redaktion", "wer": "Kernteam",
-   "punkte": ["Zusammenfassung je Arbeit aus dem Volltext", "Methodik, Ergebnisse, Einordnung für die Praxis und vergleichbare Studien", "Freigabe durch 2 von 3"],
-   "fuss": "ca. 1 Woche"},
-  {"titel": "Veröffentlichung", "wer": "D.A.F.-Sekretariat und diese Seite",
-   "punkte": ["Newsletter an alle Mitglieder der D.A.F.", "Ausführliche Zusammenfassungen auf dieser Seite"],
-   "fuss": "einmal pro Quartal"}
+  {
+   "titel": "Literatursuche",
+   "wer": "KI-gestützt nach festem Protokoll",
+   "punkte": [
+    "PubMed, die letzten drei vollen Monate",
+    "24 Fachjournale (Liste unten)",
+    "Meistzitierte Arbeiten des Vorjahres (OpenAlex)",
+    "Vorauswahl nach klinischer Relevanz und Studienqualität"
+   ],
+   "fuss": "30 Paper und eine Warteliste",
+   "mehr": {
+    "text": "So erfolgt die Vorauswahl",
+    "ziel": "vorauswahl"
+   }
+  },
+  {
+   "titel": "Prüfung",
+   "wer": "Kernteam",
+   "punkte": [
+    "Die 30 Paper und die Warteliste werden verblindet geprüft",
+    "Ein Paper fällt heraus, wenn 2 von 3 Mitgliedern des Kernteams zustimmen",
+    "Ersatz kommt von der Warteliste"
+   ],
+   "fuss": "1–2 Tage"
+  },
+  {
+   "titel": "Abstimmung",
+   "wer": "Alle Mitglieder des Arbeitskreises",
+   "punkte": [
+    "Je Kategorie werden 4 Paper gewählt",
+    "Abstract und Volltext sind direkt verlinkt",
+    "Verblindet, bis zur Frist änderbar"
+   ],
+   "fuss": "ca. 1 Woche"
+  },
+  {
+   "titel": "Auswertung",
+   "wer": "automatisch",
+   "punkte": [
+    "Je Kategorie die 4 Paper mit den meisten Stimmen",
+    "Bei Gleichstand entscheidet eine jedes Quartal wechselnde Stichentscheid-Gruppe aus drei Mitgliedern, danach der Rang der Vorauswahl"
+   ],
+   "fuss": "nach Fristende"
+  },
+  {
+   "titel": "Redaktion",
+   "wer": "Kernteam",
+   "punkte": [
+    "Zusammenfassung je Paper aus dem Volltext",
+    "Methodik, Ergebnisse, Einordnung für die Praxis und vergleichbare Studien",
+    "Freigabe durch 2 von 3 Mitgliedern des Kernteams"
+   ],
+   "fuss": "ca. 1 Woche"
+  },
+  {
+   "titel": "Veröffentlichung",
+   "wer": "D.A.F.-Sekretariat und diese Seite",
+   "punkte": [
+    "Newsletter an alle Mitglieder der D.A.F.",
+    "Ausführliche Zusammenfassungen auf dieser Seite"
+   ],
+   "fuss": "einmal pro Quartal"
+  }
  ],
- "kriterien": [
-  {"titel": "Was eingeschlossen wird", "text": "Randomisierte kontrollierte Studien, systematische Übersichten und Metaanalysen, prospektive Studien sowie retrospektive Studien mit relevanter Fallzahl. Fallberichte, Editorials, narrative Übersichten, Labor- und Tierstudien werden in der Literatursuche nicht berücksichtigt."},
-  {"titel": "Meistzitierte Arbeiten", "text": "Arbeiten aus dem Vorjahr mit den meisten Zitationen nach OpenAlex, aus denselben Journalen. Sie können auch Übersichtsarbeiten sein."},
-  {"titel": "Kein Paper doppelt", "text": "Jede Arbeit erscheint höchstens einmal in den Paper Picks. Ein Archiv aller veröffentlichten DOIs stellt das sicher."}
- ],
+ "kriterien": [],
  "journale": [
-  {"gruppe": "Fuß und Sprunggelenk, Sportorthopädie", "liste": ["J Bone Joint Surg Am", "Bone Joint J", "Foot Ankle Int", "Foot Ankle Surg", "Am J Sports Med", "Knee Surg Sports Traumatol Arthrosc", "Cartilage"]},
-  {"gruppe": "Unfallchirurgie", "liste": ["Injury", "J Orthop Trauma", "Eur J Trauma Emerg Surg", "Arch Orthop Trauma Surg"]},
-  {"gruppe": "High Impact (Impact-Faktor über 10, jährlich im Juli aktualisiert)", "liste": ["N Engl J Med", "Lancet", "JAMA", "BMJ", "Ann Intern Med", "JAMA Intern Med", "JAMA Surg", "Br J Sports Med", "Diabetes Care", "Ann Rheum Dis", "Lancet Rheumatol", "Radiology", "Cochrane Database Syst Rev"]}
+  {
+   "gruppe": "Fuß und Sprunggelenk, Sportorthopädie",
+   "liste": [
+    "J Bone Joint Surg Am",
+    "Bone Joint J",
+    "Foot Ankle Int",
+    "Foot Ankle Surg",
+    "Am J Sports Med",
+    "Knee Surg Sports Traumatol Arthrosc",
+    "Cartilage"
+   ]
+  },
+  {
+   "gruppe": "Unfallchirurgie",
+   "liste": [
+    "Injury",
+    "J Orthop Trauma",
+    "Eur J Trauma Emerg Surg",
+    "Arch Orthop Trauma Surg"
+   ]
+  },
+  {
+   "gruppe": "High Impact (Impact-Faktor über 10, jährlich im Juli aktualisiert)",
+   "liste": [
+    "N Engl J Med",
+    "Lancet",
+    "JAMA",
+    "BMJ",
+    "Ann Intern Med",
+    "JAMA Intern Med",
+    "JAMA Surg",
+    "Br J Sports Med",
+    "Diabetes Care",
+    "Ann Rheum Dis",
+    "Lancet Rheumatol",
+    "Radiology",
+    "Cochrane Database Syst Rev"
+   ]
+  }
  ],
- "grundsaetze": ["Prüfung und Abstimmung sind verblindet.", "Es werden keine Patientendaten verarbeitet.", "Die Zusammenfassungen entstehen aus dem Volltext und werden vom Kernteam freigegeben.", "Hinweise auf Fehler oder fehlende Arbeiten nimmt das Kernteam gern entgegen."]
+ "grundsaetze": [
+  "Prüfung und Abstimmung sind verblindet.",
+  "Jedes Paper erscheint höchstens einmal in den Paper Picks. Ein Archiv aller veröffentlichten DOIs stellt das sicher.",
+  "Es werden keine Patientendaten verarbeitet.",
+  "Die Zusammenfassungen entstehen aus dem Volltext und werden vom Kernteam freigegeben.",
+  "Hinweise auf Fehler oder fehlende Arbeiten nimmt das Kernteam gern entgegen."
+ ],
+ "vorauswahl": {
+  "titel": "Vorauswahl im Detail",
+  "einleitung": "Die Literatursuche folgt einem festen, schriftlichen Protokoll. Titel und Abstract jedes Treffers werden gesichtet und bewertet. Ausgeschlossene Treffer werden mit Grund dokumentiert.",
+  "bloecke": [
+   {
+    "titel": "Was eingeschlossen wird",
+    "liste": [
+     "Randomisierte kontrollierte Studien",
+     "Metaanalysen und systematische Übersichten",
+     "Prospektive Studien, z. B. Kohorten, Register und diagnostische Studien",
+     "Retrospektive Studien; unter 50 Patientinnen und Patienten nur bei seltenen Krankheitsbildern",
+     "Nicht berücksichtigt: Fallberichte, Editorials, narrative Übersichten, Labor- und Tierstudien"
+    ]
+   },
+   {
+    "titel": "Bewertung",
+    "liste": [
+     "Klinische Relevanz von 1 bis 5: 5 heißt, die Arbeit ändert eine Entscheidung im Alltag; 1 heißt, kaum Praxisbezug",
+     "Evidenzlevel I bis IV nach dem Oxford-Schema",
+     "Randomisierte Studien: Fallzahl, Registrierung, primärer Endpunkt, Nachbeobachtung",
+     "Metaanalysen: Qualitätsscore von 0 bis 8, angelehnt an AMSTAR 2 und GRADE"
+    ]
+   },
+   {
+    "titel": "Rangfolge",
+    "nummeriert": true,
+    "liste": [
+     "Klinische Relevanz",
+     "Evidenzlevel",
+     "Fallzahl und methodische Qualität",
+     "Neuigkeitswert"
+    ],
+    "text": "Je Kategorie höchstens drei Paper zum selben Krankheitsbild. Die Plätze 1 bis 10 gehen in die Prüfung, die Plätze 11 bis 20 auf die Warteliste."
+   },
+   {
+    "titel": "Meistzitierte Arbeiten",
+    "text": "Arbeiten des Vorjahres aus denselben Journalen, sortiert nach der Zahl der Zitationen in OpenAlex. Übersichtsarbeiten sind hier zulässig. Die zehn meistzitierten geeigneten Paper gehen in die Prüfung."
+   }
+  ]
+ }
 }

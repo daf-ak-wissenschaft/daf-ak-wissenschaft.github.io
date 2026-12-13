@@ -279,6 +279,7 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding
 .nlpap dt{font-weight:700;color:var(--blue)}.nlpap dd{margin:0}
 @media(max-width:600px){.nlpap dl{grid-template-columns:minmax(0,1fr)}.nlpap dd{margin-bottom:6px}.nlbody{padding:4px 16px 20px}.nlhead{padding:14px 16px}}
 .nlp{white-space:pre-wrap;line-height:1.6}
+.nll{white-space:pre-wrap}
 .edw{display:block;position:relative}
 dd .edw{display:inline}
 .ed{outline:none;border-radius:3px;transition:background .15s;cursor:text;min-height:1.4em}
@@ -318,7 +319,7 @@ dd .edw:focus-within>.edmeta,dd .edw.show>.edmeta{display:flex}
 <section class="view" id="v-redaktion">
   <div class="res-head"><h2 id="redTitle">Newsletter-Entwurf</h2><div class="turn" id="redState"></div></div>
   <div id="redBanner" class="closed" hidden></div>
-  <p class="lead">So sieht der Newsletter aus. Zum Ändern einfach in einen Text klicken und lostippen – beim Klick daneben wird automatisch gespeichert. Die Seite zeigt alle 45 Sekunden die Änderungen der anderen; geänderte Texte sind links markiert. Jede Änderung setzt bereits erteilte Freigaben zurück.</p>
+  <p class="lead">Oben der Newsletter, darunter je Paper die Texte für die öffentliche Seite. Zum Ändern einfach in einen Text klicken und lostippen – beim Klick daneben wird automatisch gespeichert. Die Seite zeigt alle 45 Sekunden die Änderungen der anderen; geänderte Texte sind links markiert. Jede Änderung setzt bereits erteilte Freigaben zurück.</p>
   <label class="cleanv"><input type="checkbox" id="cleanView"> Ansicht ohne Bearbeitungshinweise</label>
   <div id="redBody"><p style="color:var(--mute)">Lade …</p></div>
   <div class="approve">
@@ -585,11 +586,11 @@ function renderChecks(){
 
 // ---------- Redaktion (Kernteam): Newsletter-Ansicht, Texte direkt anklicken ----------
 const words = t => (String(t||"").trim().match(/\S+/g)||[]).length;
-const limitOf = f => /titel$/.test(f.key) ? 10 : /\.(methodik|findings|neu|relevanz)$/.test(f.key) ? 25 : 0;
+const limitOf = f => /\.kern$/.test(f.key) ? 40 : /\.(methodik|findings|neu|relevanz)$/.test(f.key) ? 25 : 0;
 const ORDER = ["intro","news","studien","picks","schluss"];
-const SEC = {intro:"", news:"News aus dem Arbeitskreis", studien:"Studiengesuche", picks:"AK Wissenschaft Paper Picks", schluss:""};
+const SEC = {intro:"", news:"News aus dem Arbeitskreis", studien:"Studiengesuche", picks:"Paper Picks – Newsletter und öffentliche Seite", schluss:""};
 const CATN = {A:"Orthopädie", B:"Traumatologie", C:"Meistzitiert 2025"};
-const LINE = [["methodik","Methodik"],["findings","Key Findings"],["neu","Was ist neu"],["relevanz","Relevanz für den Alltag"]];
+const LINE = [["kern","Kernaussage"],["methodik","Methodik"],["ergebnisse","Ergebnisse"],["einordnung","Einordnung für die Praxis"],["vergleich","Vergleichbare Studien"],["findings","Key Findings"],["neu","Was ist neu"],["relevanz","Relevanz für den Alltag"]];
 const PHOLD = {intro:"Einleitung schreiben …", news:"Neuigkeiten aus dem Arbeitskreis schreiben …", studien:"Studiengesuche eintragen …", schluss:"Schlusssatz schreiben …"};
 const multi = k => ["intro","news","studien","schluss"].includes(k);
 let roDraft = false;
@@ -631,7 +632,7 @@ function renderDraft(quiet){
     intro: by("intro") ? sec("intro", ed(by("intro"),"div","nlp"), by("intro").group) : "",
     news: by("news") ? sec("news", ed(by("news"),"div","nlp"), by("news").group) : "",
     studien: by("studien") ? sec("studien", ed(by("studien"),"div","nlp"), by("studien").group) : "",
-    picks: papers.length ? sec("picks", `<p class="nlsub">${papers.length} Arbeiten, ausgewählt vom Arbeitskreis – je Kategorie die vier mit den meisten Stimmen.</p>` +
+    picks: papers.length ? sec("picks", `<p class="nlsub">Die Kernaussage steht im Newsletter, alle Abschnitte erscheinen auf der <a href="../?r=${esc(String(me.round||DATA.meta.round||"").replace("/","-"))}" target="_blank" rel="noopener">öffentlichen Seite ↗</a>. ${papers.length} Arbeiten, ausgewählt vom Arbeitskreis – je Kategorie die vier mit den meisten Stimmen.</p>` +
       ["A","B","C"].map(c => { const ps = papers.filter(p=>p.id[0]===c); if (!ps.length) return "";
         return `<h3 class="nlc">${CATN[c]}</h3>` + ps.map(p => `<article class="nlpap">
           ${p.f.titel?ed(p.f.titel,"h4","nlt"):""}

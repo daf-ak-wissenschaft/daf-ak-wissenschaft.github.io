@@ -662,7 +662,7 @@ function setup() {
   if (st.getLastRow() === 1) {
     st.appendRow(['Runde', 'Q1/2027']);
     st.appendRow(['Frist', '2026-12-18']);
-    st.appendRow(['Seiten-URL', 'https://baumisf.github.io/ak-paper-picks/']);
+    st.appendRow(['Seiten-URL', 'https://daf-ak-wissenschaft.github.io/intern/']);
     st.appendRow(['Export-Ordner-ID', '1YJiBP0WhuLHL-O0S1-BqzBztcWEggmVG']);
     st.appendRow(['Exportiert', '']);
   }

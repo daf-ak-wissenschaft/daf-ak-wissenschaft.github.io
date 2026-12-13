@@ -57,7 +57,7 @@ nav.views a.fertig{color:#2e7d4f}nav.views a.fertig::after{content:" ✓"}nav.vi
 </div></div>
 <header class="wrap hero">
   <h1>Paper Picks <span id="round">…</span></h1>
-  <div class="meta"><span>Abstimmung bis <b id="deadline">…</b></span><span>je Kategorie <b>4 Arbeiten</b> wählen</span><span>Suchfenster <span id="window">…</span></span></div>
+  <div class="meta"><span id="mDeadline">Abstimmung bis <b id="deadline">…</b></span><span id="mPick">je Kategorie <b>4 Arbeiten</b> wählen</span><span>Suchfenster <span id="window">…</span></span></div>
   <nav class="views" aria-label="Bereiche">
     <a href="#pruefung" data-v="pruefung" id="navChk" hidden>Prüfung</a>
     <a href="#redaktion" data-v="redaktion" id="navRed" hidden>Redaktion</a>
@@ -319,7 +319,7 @@ dd .edw:focus-within>.edmeta,dd .edw.show>.edmeta{display:flex}
 <section class="view" id="v-redaktion">
   <div class="res-head"><h2 id="redTitle">Newsletter-Entwurf</h2><div class="turn" id="redState"></div></div>
   <div id="redBanner" class="closed" hidden></div>
-  <p class="lead">Oben der Newsletter, darunter je Paper die Texte für die öffentliche Seite. Zum Ändern einfach in einen Text klicken und lostippen – beim Klick daneben wird automatisch gespeichert. Die Seite zeigt alle 45 Sekunden die Änderungen der anderen; geänderte Texte sind links markiert. Jede Änderung setzt bereits erteilte Freigaben zurück.</p>
+  <p class="lead">Bitte lest und bearbeitet alle Texte – jede Rückmeldung von euch dreien zählt. Oben der Newsletter, darunter je Paper die Texte für die öffentliche Seite. Zum Ändern einfach in einen Text klicken und lostippen – beim Klick daneben wird automatisch gespeichert. Die Seite zeigt alle 45 Sekunden die Änderungen der anderen; geänderte Texte sind links markiert. Nach jeder Änderung muss neu freigegeben werden.</p>
   <label class="cleanv"><input type="checkbox" id="cleanView"> Ansicht ohne Bearbeitungshinweise</label>
   <div id="redBody"><p style="color:var(--mute)">Lade …</p></div>
   <div class="approve">
@@ -616,7 +616,7 @@ function cmts(g){
 function renderDraft(quiet){
   const d = DRAFT; roDraft = d.locked || phase !== "Redaktion";
   $("redTitle").textContent = "Newsletter-Entwurf";
-  $("redState").textContent = d.locked ? "freigegeben" : `${d.approvals.length} von ${d.need} Freigaben`;
+  $("redState").textContent = d.locked ? "freigegeben" : "";
   $("redBanner").hidden = !roDraft;
   $("redBanner").textContent = d.locked ? "Freigegeben – die Bearbeitung ist gesperrt. Claude erstellt jetzt die Endfassung." : "Der Entwurf ist noch nicht zur Bearbeitung freigeschaltet.";
   if (quiet && document.activeElement && document.activeElement.closest && document.activeElement.closest("#redBody")) {
@@ -647,7 +647,7 @@ function renderDraft(quiet){
 }
 function renderApprove(){
   const d = DRAFT, mine = d.approvals.some(a => a.name===me.name);
-  $("apprList").innerHTML = d.approvals.length ? "Freigegeben von: " + d.approvals.map(a=>`<b>${esc(a.name)}</b> (${esc(a.at)})`).join(", ") + ` · nötig: ${d.need}` : `Noch keine Freigabe · nötig: ${d.need} von 3`;
+  $("apprList").innerHTML = d.locked ? "Der Entwurf ist freigegeben." : mine ? "Du hast den Entwurf freigegeben. Solange niemand mehr etwas ändert, bleibt deine Freigabe bestehen." : "Wenn du alle Texte gelesen hast und zufrieden bist, gib den Entwurf hier frei.";
   $("apprBtn").textContent = mine ? "Freigabe zurückziehen" : "Entwurf freigeben";
   $("apprBtn").disabled = phase !== "Redaktion" || (d.locked && !mine);
 }
@@ -663,7 +663,7 @@ async function saveField(el, force){
     el.dataset.version = r.version; el.dataset.dirty = ""; el.classList.add("chg"); conf.innerHTML = "";
     meta.innerHTML = fieldMeta(f) + '<span class="ok">gespeichert</span>';
     setTimeout(() => { if (!w.contains(document.activeElement)) w.classList.remove("show"); }, 2500);
-    if (r.approvalsReset) { DRAFT.approvals = []; renderApprove(); $("redState").textContent = `0 von ${DRAFT.need} Freigaben`; $("apprMsg").textContent = "Die bisherigen Freigaben wurden durch die Änderung zurückgesetzt."; }
+    if (r.approvalsReset) { DRAFT.approvals = []; renderApprove(); $("apprMsg").textContent = "Nach dieser Änderung muss der Entwurf neu freigegeben werden."; }
   } catch(e) {
     if (e.data && e.data.conflict) {
       const cur = e.data.current || {};
@@ -863,7 +863,7 @@ $("apprBtn").addEventListener("click", async () => {
   closed = me.round !== DATA.meta.round ? false : Date.now() > end.getTime();
   phase = me.phase || "Abstimmung";
   notyet = phase === "Prüfung" && me.role !== "Kernteam";
-  if (phase === "Redaktion" || phase === "Fertig") closed = true;
+  if (phase === "Redaktion" || phase === "Fertig") { closed = true; $("mDeadline").hidden = $("mPick").hidden = true; }
   $("closed").hidden = !closed || notyet;
   $("notyet").hidden = !notyet;
   $("tbNote").hidden = !(me.tiebreak && phase === "Abstimmung" && !closed);

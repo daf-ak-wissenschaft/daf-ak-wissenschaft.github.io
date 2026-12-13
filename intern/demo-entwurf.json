@@ -4,26 +4,107 @@
   {
    "key": "intro",
    "group": "Einleitung",
-   "label": "Einleitung",
+   "label": "Einleitung (Aufzählung mit • am Zeilenanfang)",
    "rows": 6,
    "text": "Liebe Kolleginnen und Kollegen,\n\nmit dieser Ausgabe startet der Newsletter des Arbeitskreises Wissenschaft der D.A.F. Er erscheint einmal im Quartal. Darin finden Sie drei Dinge:\n• Neuigkeiten aus dem Arbeitskreis\n• Studiengesuche aus unseren Reihen\n• Paper Picks: zwölf aktuelle Arbeiten zu Fuß und Sprunggelenk, ausgewählt von den Mitgliedern des Arbeitskreises\n\nWir hoffen, dass Ihnen das neue Format gefällt. Über Ihr Feedback freuen wir uns."
   },
   {
    "key": "news",
    "group": "News aus dem AK",
-   "label": "News aus dem Arbeitskreis",
-   "rows": 10,
-   "text": "Drei Themen haben uns in den letzten Monaten beschäftigt.\n\nStudiengesuche\nWir starten eine neue Rubrik für Studiengesuche. Planen Sie eine Multicenterstudie? Suchen Sie Mitstreiterinnen und Mitstreiter für ein Projekt? Dann senden Sie uns Ihr Gesuch mit wenigen Angaben. Es erscheint im nächsten Newsletter. Interessierte melden sich direkt bei Ihnen.\n\nPaper Picks\nDie Auswahl entsteht in drei Schritten. Zuerst durchsucht eine automatisierte Literatursuche die führenden Fuß-, Sprunggelenk- und Unfallchirurgie-Journale. Sie liefert je Kategorie zehn Kandidaten: Orthopädie und Traumatologie aus dem letzten Quartal (diesmal 01.09.–30.11.2026) sowie die meistzitierten Arbeiten des Vorjahres. Dann prüft das Kernteam die Kandidaten. Zuletzt stimmen alle Mitglieder verblindet ab. Die vier Arbeiten mit den meisten Stimmen je Kategorie stellen wir Ihnen unten vor.\n\nBehandlungsstandards\nDer Arbeitskreis möchte gemeinsame Standards für Studien zu Fuß und Sprunggelenk erarbeiten. Es geht um Scores, klinische und bildgebende Untersuchungen sowie Nachuntersuchungszeitpunkte. Beraten werden wir von Frau Dr. Katja Walther. Sie leitet das Institut für Traumaforschung (ITF) der AUC. Ein erstes Online-Treffen ist für Januar geplant. Auch der Ausschuss Wissenschaft und Lehre der DGOU soll eingebunden werden. Möchten Sie mitarbeiten oder haben Sie Ideen? Dann melden Sie sich gern bei uns."
+   "label": "News: Einleitungssatz",
+   "rows": 2,
+   "text": "Drei Themen haben uns in den letzten Monaten beschäftigt."
+  },
+  {
+   "key": "n1.titel",
+   "group": "News · Studiengesuche",
+   "label": "Zwischenüberschrift",
+   "rows": 1,
+   "text": "Studiengesuche"
+  },
+  {
+   "key": "n1.text",
+   "group": "News · Studiengesuche",
+   "label": "Text",
+   "rows": 5,
+   "text": "Wir starten eine neue Rubrik für Studiengesuche. Planen Sie eine Multicenterstudie? Suchen Sie Mitstreiterinnen und Mitstreiter für ein Projekt? Dann senden Sie uns Ihr Gesuch mit wenigen Angaben. Es erscheint im nächsten Newsletter. Interessierte melden sich direkt bei Ihnen."
+  },
+  {
+   "key": "n2.titel",
+   "group": "News · Paper Picks",
+   "label": "Zwischenüberschrift",
+   "rows": 1,
+   "text": "Paper Picks"
+  },
+  {
+   "key": "n2.text",
+   "group": "News · Paper Picks",
+   "label": "Text",
+   "rows": 5,
+   "text": "Die Auswahl entsteht in drei Schritten. Zuerst durchsucht eine automatisierte Literatursuche die führenden Fuß-, Sprunggelenk- und Unfallchirurgie-Journale. Sie liefert je Kategorie zehn Paper: Orthopädie und Traumatologie aus dem letzten Quartal (diesmal 01.09.–30.11.2026) sowie die meistzitierten Arbeiten des Vorjahres. Dann prüft das Kernteam die Paper. Zuletzt stimmen alle Mitglieder verblindet ab. Die vier Paper mit den meisten Stimmen je Kategorie stellen wir Ihnen unten vor."
+  },
+  {
+   "key": "n3.titel",
+   "group": "News · Behandlungsstandards",
+   "label": "Zwischenüberschrift",
+   "rows": 1,
+   "text": "Behandlungsstandards"
+  },
+  {
+   "key": "n3.text",
+   "group": "News · Behandlungsstandards",
+   "label": "Text",
+   "rows": 5,
+   "text": "Der Arbeitskreis möchte gemeinsame Standards für Studien zu Fuß und Sprunggelenk erarbeiten. Es geht um Scores, klinische und bildgebende Untersuchungen sowie Nachuntersuchungszeitpunkte. Beraten werden wir von Frau Dr. Katja Walther. Sie leitet das Institut für Traumaforschung (ITF) der AUC. Ein erstes Online-Treffen ist für Januar geplant. Auch der Ausschuss Wissenschaft und Lehre der DGOU soll eingebunden werden. Möchten Sie mitarbeiten oder haben Sie Ideen? Dann melden Sie sich gern bei uns."
   },
   {
    "key": "studien",
    "group": "Studiengesuche",
-   "label": "Studiengesuche",
-   "rows": 8,
-   "text": "Hier stellen Mitglieder Studien vor, für die sie weitere Zentren oder Mitstreiter suchen. Bei Interesse wenden Sie sich bitte direkt an die genannte Kontaktperson.\n\nOpen-Access-Software zur automatischen CT-Segmentierung\nGeplant ist ein frei verfügbares Programm. Es segmentiert CT- und DVT-Datensätze automatisch und berechnet daraus Winkel, Strecken und Flächen. Ein erstes Modell steht bereits. Für das weitere Training werden halbautomatisch segmentierte Datensätze benötigt.\nGesucht: Studierende sowie Assistenzärztinnen und -ärzte, die 30–50 anonymisierte CT-Datensätze in 3D Slicer segmentieren · Ethikvotum: beantragt · Start: Q1/2027\nKontakt: Prof. Dr. med. Sebastian Baumbach, OrthoPlus München / LMU München · s.baumbach@orthoplus-muc.de\n\nStabile oder instabile Syndesmosenverletzung? Differenzierung mit WBCT und DVT\nGeplant ist eine prospektive multizentrische Studie. Eingeschlossen werden Patientinnen und Patienten, bei denen das MRT eine Ruptur des AiTFL bei intaktem PiTFL zeigt. WBCT bzw. DVT mit standardisiertem Stressmanöver sollen stabile 1-Band-Verletzungen von instabilen 2-Band-Verletzungen (AiTFL und IOL) trennen. Wird operiert, bestätigt ein 5-mm-Tasthaken die Instabilität arthroskopisch.\nGesucht: Studienzentren mit WBCT oder DVT · Ethikvotum: noch nicht beantragt · Start: Q2/2027\nKontakt: Prof. Dr. med. Sebastian Baumbach, OrthoPlus München / LMU München · s.baumbach@orthoplus-muc.de"
+   "label": "Studiengesuche: Einleitung",
+   "rows": 3,
+   "text": "Hier stellen Mitglieder Studien vor, für die sie weitere Zentren oder Mitstreiter suchen. Alle Angaben und den Kontakt finden Sie auf der Seite Studiengesuche."
   },
   {
-   "group": "Orthopädie · Porter et al., Bone Joint J 2026",
+   "key": "s1.titel",
+   "group": "Studiengesuche · Open-Access-Software zur automatischen CT-Segmentierung",
+   "label": "Titel des Gesuchs",
+   "rows": 2,
+   "link": "https://daf-ak-wissenschaft.github.io/#studiengesuche",
+   "text": "Open-Access-Software zur automatischen CT-Segmentierung"
+  },
+  {
+   "key": "s1.wer",
+   "group": "Studiengesuche · Open-Access-Software zur automatischen CT-Segmentierung",
+   "label": "Antragsteller",
+   "rows": 1,
+   "link": "https://daf-ak-wissenschaft.github.io/#studiengesuche",
+   "text": "Prof. Dr. med. Sebastian Baumbach · OrthoPlus München / LMU München"
+  },
+  {
+   "key": "s2.titel",
+   "group": "Studiengesuche · Stabile oder instabile Syndesmosenverletzung? Differenzierung mit WBCT und DVT",
+   "label": "Titel des Gesuchs",
+   "rows": 2,
+   "link": "https://daf-ak-wissenschaft.github.io/#studiengesuche",
+   "text": "Stabile oder instabile Syndesmosenverletzung? Differenzierung mit WBCT und DVT"
+  },
+  {
+   "key": "s2.wer",
+   "group": "Studiengesuche · Stabile oder instabile Syndesmosenverletzung? Differenzierung mit WBCT und DVT",
+   "label": "Antragsteller",
+   "rows": 1,
+   "link": "https://daf-ak-wissenschaft.github.io/#studiengesuche",
+   "text": "Prof. Dr. med. Sebastian Baumbach · OrthoPlus München / LMU München"
+  },
+  {
+   "key": "pintro",
+   "group": "Paper Picks",
+   "label": "Paper Picks: Einleitung",
+   "rows": 3,
+   "text": "Je Paper finden Sie hier Titel, Autoren und Kernaussage. Die ausführliche Zusammenfassung mit Methodik, Ergebnissen, Einordnung für die Praxis und vergleichbaren Studien steht auf der Paper-Picks-Seite. Dort finden Sie auch den Link zum Volltext."
+  },
+  {
+   "group": "Orthopädische Paper · Porter et al., Bone Joint J 2026",
    "link": "https://doi.org/10.1302/0301-620X.108B12.BJJ-2026-0367.R2",
    "key": "A6.titel",
    "label": "Titel (Original)",
@@ -31,7 +112,7 @@
    "text": "Increasing use, future projections, and 15-year survivorship of primary total ankle arthroplasty: data from a national joint registry"
   },
   {
-   "group": "Orthopädie · Porter et al., Bone Joint J 2026",
+   "group": "Orthopädische Paper · Porter et al., Bone Joint J 2026",
    "link": "https://doi.org/10.1302/0301-620X.108B12.BJJ-2026-0367.R2",
    "key": "A6.kern",
    "label": "Kernaussage (Newsletter und Seite)",
@@ -39,7 +120,7 @@
    "text": "Nach 15 Jahren sind 82 % der OSG-Prothesen in Schottland noch in situ. Das Implantatdesign bestimmt das Revisionsrisiko."
   },
   {
-   "group": "Orthopädie · Porter et al., Bone Joint J 2026",
+   "group": "Orthopädische Paper · Porter et al., Bone Joint J 2026",
    "link": "https://doi.org/10.1302/0301-620X.108B12.BJJ-2026-0367.R2",
    "key": "A6.methodik",
    "label": "Methodik",
@@ -47,7 +128,7 @@
    "text": "Retrospektive Auswertung des schottischen Endoprothesenregisters (2001–2024), verknüpft mit Krankenhaus- und Sterbedaten. Als Versagen galt jede Revision, jeder Komponentenwechsel einschließlich Inlay und die Konversion zur Arthrodese."
   },
   {
-   "group": "Orthopädie · Porter et al., Bone Joint J 2026",
+   "group": "Orthopädische Paper · Porter et al., Bone Joint J 2026",
    "link": "https://doi.org/10.1302/0301-620X.108B12.BJJ-2026-0367.R2",
    "key": "A6.ergebnisse",
    "label": "Ergebnisse",
@@ -55,7 +136,7 @@
    "text": "1.264 Prothesen, medianes Alter 67 Jahre, mediane Nachbeobachtung 6,5 Jahre. Das Implantatüberleben betrug 96,6 % nach 5, 90,9 % nach 10 und 81,6 % nach 15 Jahren. Insgesamt wurden 6,7 % revidiert. Die vom Markt genommene Mobility-Prothese hatte ein fast doppelt so hohes Revisionsrisiko (aHR 1,80; 95 %-KI 1,06–3,05). Die STAR lag nach 15 Jahren bei 88,8 %. Alter, Geschlecht und soziale Lage hatten keinen Einfluss. Die jährlichen Fallzahlen stiegen von etwa 25 auf 125; für 2030 werden 120–180 erwartet."
   },
   {
-   "group": "Orthopädie · Porter et al., Bone Joint J 2026",
+   "group": "Orthopädische Paper · Porter et al., Bone Joint J 2026",
    "link": "https://doi.org/10.1302/0301-620X.108B12.BJJ-2026-0367.R2",
    "key": "A6.einordnung",
    "label": "Einordnung für die Praxis",
@@ -63,7 +144,7 @@
    "text": "Für die Aufklärung: Etwa 9 von 10 Prothesen halten 10 Jahre, gut 8 von 10 halten 15 Jahre. Das Alter allein spricht nicht gegen eine Prothese. Entscheidend ist ein Implantat mit guten Langzeitdaten. Grenzen: Endpunkt nur Revision, keine Funktionswerte, nach 15 Jahren nur noch 93 Prothesen unter Beobachtung."
   },
   {
-   "group": "Orthopädie · Porter et al., Bone Joint J 2026",
+   "group": "Orthopädische Paper · Porter et al., Bone Joint J 2026",
    "link": "https://doi.org/10.1302/0301-620X.108B12.BJJ-2026-0367.R2",
    "key": "A6.vergleich",
    "label": "Vergleichbare Studien",
@@ -71,7 +152,7 @@
    "text": "• Zaidi et al., Bone Joint J 2013 (PMID 24151270): Metaanalyse von 7.942 Prothesen: 89 % Überleben nach 10 Jahren. Bestätigt die Größenordnung.\n• Undén et al., Acta Orthop 2020 (PMID 31928101): Schwedisches Register: moderne Designs 84 %, ältere 69 % nach 10 Jahren. Dort zählte die Mobility zur besser abschneidenden Gruppe moderner Designs – anders als in Schottland."
   },
   {
-   "group": "Orthopädie · Koonalinthip et al., Foot Ankle Surg 2026",
+   "group": "Orthopädische Paper · Koonalinthip et al., Foot Ankle Surg 2026",
    "link": "https://doi.org/10.1016/j.fas.2026.09.010",
    "key": "A5.titel",
    "label": "Titel (Original)",
@@ -79,7 +160,7 @@
    "text": "Offloading strategies for diabetic foot ulcers: A systematic review and network meta-analysis of randomized controlled trials"
   },
   {
-   "group": "Orthopädie · Koonalinthip et al., Foot Ankle Surg 2026",
+   "group": "Orthopädische Paper · Koonalinthip et al., Foot Ankle Surg 2026",
    "link": "https://doi.org/10.1016/j.fas.2026.09.010",
    "key": "A5.kern",
    "label": "Kernaussage (Newsletter und Seite)",
@@ -87,7 +168,7 @@
    "text": "Chirurgische Entlastung und nicht abnehmbare kniehohe Orthesen heilen diabetische Fußulzera am zuverlässigsten."
   },
   {
-   "group": "Orthopädie · Koonalinthip et al., Foot Ankle Surg 2026",
+   "group": "Orthopädische Paper · Koonalinthip et al., Foot Ankle Surg 2026",
    "link": "https://doi.org/10.1016/j.fas.2026.09.010",
    "key": "A5.methodik",
    "label": "Methodik",
@@ -95,7 +176,7 @@
    "text": "Netzwerk-Metaanalyse von 28 randomisierten Studien mit 2.016 Patienten. Verglichen wurden Orthesen, Schuhwerk, Filzpolster und chirurgische Entlastung gegen Standardversorgung. Zielgröße war die vollständige Abheilung."
   },
   {
-   "group": "Orthopädie · Koonalinthip et al., Foot Ankle Surg 2026",
+   "group": "Orthopädische Paper · Koonalinthip et al., Foot Ankle Surg 2026",
    "link": "https://doi.org/10.1016/j.fas.2026.09.010",
    "key": "A5.ergebnisse",
    "label": "Ergebnisse",
@@ -103,7 +184,7 @@
    "text": "Am häufigsten heilten Ulzera nach chirurgischer Entlastung (RR 1,47; 95 %-KI 1,12–1,94), mit Total Contact Cast (RR 1,36) und mit nicht abnehmbarem kniehohen Walker (RR 1,32). Alle drei waren abnehmbaren Walkern und Schuhwerk überlegen. Nicht abnehmbare Orthesen schlugen abnehmbare (RR 1,24). Ob knie- oder knöchelhoch, vorgefertigt oder maßgefertigt, machte keinen signifikanten Unterschied. Die Evidenz wurde als moderat eingestuft."
   },
   {
-   "group": "Orthopädie · Koonalinthip et al., Foot Ankle Surg 2026",
+   "group": "Orthopädische Paper · Koonalinthip et al., Foot Ankle Surg 2026",
    "link": "https://doi.org/10.1016/j.fas.2026.09.010",
    "key": "A5.einordnung",
    "label": "Einordnung für die Praxis",
@@ -111,7 +192,7 @@
    "text": "Wo möglich, nicht abnehmbar entlasten. Ein vorgefertigter Walker, der mit Gips oder Verband fixiert wird, wirkt so gut wie der aufwendige Total Contact Cast. Bei korrigierbarer Ursache wie Spitzfuß oder Krallenzehen gehört die chirurgische Entlastung früh in die Planung. Grenzen: sehr unterschiedliche Operationen in einer Gruppe, Adhärenz selten berichtet."
   },
   {
-   "group": "Orthopädie · Koonalinthip et al., Foot Ankle Surg 2026",
+   "group": "Orthopädische Paper · Koonalinthip et al., Foot Ankle Surg 2026",
    "link": "https://doi.org/10.1016/j.fas.2026.09.010",
    "key": "A5.vergleich",
    "label": "Vergleichbare Studien",
@@ -119,7 +200,7 @@
    "text": "• Bus et al., IWGDF-Leitlinie 2023, Diabetes Metab Res Rev 2024 (PMID 37226568): Empfiehlt nicht abnehmbare kniehohe Entlastung als erste Wahl und eine Operation bei Versagen. Deckt sich mit den Ergebnissen.\n• Morona et al., Diabetes Metab Res Rev 2013 (PMID 23303652): Frühere Metaanalyse: Nicht abnehmbare Hilfsmittel heilen häufiger (RR 1,43); Cast und fixierter Walker sind gleichwertig. Bestätigend.\n• Gauna et al., Acta Diabetol 2024 (PMID 38489054): Metaanalyse für die italienische Leitlinie: Chirurgische Entlastung mit Nachbehandlung heilt deutlich häufiger als Orthesen allein (OR 6,8). Bestätigend."
   },
   {
-   "group": "Orthopädie · Riiser et al., Foot Ankle Int 2026",
+   "group": "Orthopädische Paper · Riiser et al., Foot Ankle Int 2026",
    "link": "https://doi.org/10.1177/10711007261500011",
    "key": "A9.titel",
    "label": "Titel (Original)",
@@ -127,7 +208,7 @@
    "text": "Clinical Outcomes After Proximal Medial Gastrocnemius Recession and Stretching in 151 Patients With Chronic Plantar Fasciitis: A Prospective Cohort Study With 2-Year Follow-Up"
   },
   {
-   "group": "Orthopädie · Riiser et al., Foot Ankle Int 2026",
+   "group": "Orthopädische Paper · Riiser et al., Foot Ankle Int 2026",
    "link": "https://doi.org/10.1177/10711007261500011",
    "key": "A9.kern",
    "label": "Kernaussage (Newsletter und Seite)",
@@ -135,7 +216,7 @@
    "text": "Gastrocnemius-Release mit Dehnung bessert die chronische Plantarfasziitis deutlich. Eine Kontrollgruppe fehlt."
   },
   {
-   "group": "Orthopädie · Riiser et al., Foot Ankle Int 2026",
+   "group": "Orthopädische Paper · Riiser et al., Foot Ankle Int 2026",
    "link": "https://doi.org/10.1177/10711007261500011",
    "key": "A9.methodik",
    "label": "Methodik",
@@ -143,7 +224,7 @@
    "text": "Prospektive Fallserie ohne Kontrollgruppe an einem norwegischen Zentrum. Eingeschlossen wurden Patienten mit Beschwerden seit mindestens 12 Monaten, erfolgloser Dehnung über mindestens 3 Monate und positivem Silfverskiöld-Test. Nach der PMGR in Lokalanästhesie folgten Vollbelastung und tägliches Dehnen."
   },
   {
-   "group": "Orthopädie · Riiser et al., Foot Ankle Int 2026",
+   "group": "Orthopädische Paper · Riiser et al., Foot Ankle Int 2026",
    "link": "https://doi.org/10.1177/10711007261500011",
    "key": "A9.ergebnisse",
    "label": "Ergebnisse",
@@ -151,7 +232,7 @@
    "text": "Alle 151 Patienten wurden nach 2 Jahren nachuntersucht. Der MOxFQ fiel von median 64 auf 16 Punkte, der Schmerz von VAS 7 auf 1. 85 % besserten sich klinisch relevant, nur 2,6 % verschlechterten sich. Komplikationen waren selten: je 1,3 % oberflächliche Infektion und Suralisneuritis, keine Reoperation. Die Dorsalextension stieg nach 12 Wochen um 4°, lag nach 2 Jahren aber wieder beim Ausgangswert. Beidseitige Beschwerden gingen mit schlechteren Ergebnissen einher."
   },
   {
-   "group": "Orthopädie · Riiser et al., Foot Ankle Int 2026",
+   "group": "Orthopädische Paper · Riiser et al., Foot Ankle Int 2026",
    "link": "https://doi.org/10.1177/10711007261500011",
    "key": "A9.einordnung",
    "label": "Einordnung für die Praxis",
@@ -159,7 +240,7 @@
    "text": "Die PMGR ist ein kleiner Eingriff in Lokalanästhesie mit wenigen Komplikationen. Sie ist eine sinnvolle Option bei therapieresistenter Plantarfasziitis mit Wadenverkürzung. Ohne Kontrollgruppe bleibt der Anteil des Spontanverlaufs aber offen. Dass die Dorsalextension nicht anhält, spricht gegen eine rein mechanische Erklärung."
   },
   {
-   "group": "Orthopädie · Riiser et al., Foot Ankle Int 2026",
+   "group": "Orthopädische Paper · Riiser et al., Foot Ankle Int 2026",
    "link": "https://doi.org/10.1177/10711007261500011",
    "key": "A9.vergleich",
    "label": "Vergleichbare Studien",
@@ -167,7 +248,7 @@
    "text": "• Molund et al., Foot Ankle Int 2018 (PMID 30132688): RCT, PMGR mit Dehnung vs. nur Dehnung: nach 12 Monaten deutlich bessere AOFAS- und Schmerzwerte mit Operation. Bestätigend.\n• Riiser et al., Foot Ankle Int 2024 (PMID 37902240): 6-Jahres-Ergebnisse desselben RCT: Der Vorteil hält an (VAS 2,5 vs. 5,5), bei der Dorsalextension gibt es keinen Unterschied. Bestätigend.\n• Gamba et al., Foot Ankle Int 2020 (PMID 31808359): PMGR vs. offene Plantarfasziotomie: gleich gute Ergebnisse, schnellere Erholung nach PMGR. Ergänzend."
   },
   {
-   "group": "Orthopädie · Lalevée et al., Bone Joint J 2026",
+   "group": "Orthopädische Paper · Lalevée et al., Bone Joint J 2026",
    "link": "https://doi.org/10.1302/0301-620X.108B12.BJJ-2026-0220.R2",
    "key": "A3.titel",
    "label": "Titel (Original)",
@@ -175,7 +256,7 @@
    "text": "Additional supination osteotomy within chevron osteotomy improves the radiological outcomes after surgery for hallux valgus at six months' follow-up: a randomized controlled trial"
   },
   {
-   "group": "Orthopädie · Lalevée et al., Bone Joint J 2026",
+   "group": "Orthopädische Paper · Lalevée et al., Bone Joint J 2026",
    "link": "https://doi.org/10.1302/0301-620X.108B12.BJJ-2026-0220.R2",
    "key": "A3.kern",
    "label": "Kernaussage (Newsletter und Seite)",
@@ -183,7 +264,7 @@
    "text": "Ein zusätzlicher Supinationskeil in der Chevron-Osteotomie verbessert die radiologische Korrektur des Hallux valgus. Klinisch gibt es nach sechs Monaten keinen Unterschied."
   },
   {
-   "group": "Orthopädie · Lalevée et al., Bone Joint J 2026",
+   "group": "Orthopädische Paper · Lalevée et al., Bone Joint J 2026",
    "link": "https://doi.org/10.1302/0301-620X.108B12.BJJ-2026-0220.R2",
    "key": "A3.methodik",
    "label": "Methodik",
@@ -191,7 +272,7 @@
    "text": "Multizentrisches RCT mit vier Armen an 6 französischen Zentren: Chevron allein, mit Supinationskeil, mit Varisationskeil oder mit beidem, jeweils mit Akin. Verblindete Röntgenauswertung vor und 6 Monate nach der Operation."
   },
   {
-   "group": "Orthopädie · Lalevée et al., Bone Joint J 2026",
+   "group": "Orthopädische Paper · Lalevée et al., Bone Joint J 2026",
    "link": "https://doi.org/10.1302/0301-620X.108B12.BJJ-2026-0220.R2",
    "key": "A3.ergebnisse",
    "label": "Ergebnisse",
@@ -199,7 +280,7 @@
    "text": "450 von 497 Patienten wurden ausgewertet. Im primären Endpunkt (IMA ≥ 10° und HVA ≥ 15°) gab es keinen Unterschied. Ein HVA ≥ 15° bestand aber nach Chevron allein bei 30 %, mit Supinationskeil nur bei 9 %. Mit Supination waren HVA (7° vs. 10°) und DMAA kleiner, die Sesambeine besser zentriert. Der Varisationskeil verbesserte nur den DMAA. AOFAS (88–91 Punkte), Zufriedenheit und Komplikationen waren gleich. Ein Hallux varus trat mit Supination tendenziell häufiger auf (12 % vs. 6 %; p = 0,053)."
   },
   {
-   "group": "Orthopädie · Lalevée et al., Bone Joint J 2026",
+   "group": "Orthopädische Paper · Lalevée et al., Bone Joint J 2026",
    "link": "https://doi.org/10.1302/0301-620X.108B12.BJJ-2026-0220.R2",
    "key": "A3.einordnung",
    "label": "Einordnung für die Praxis",
@@ -207,7 +288,7 @@
    "text": "Wer distal korrigiert, sollte die Pronation des ersten Mittelfußknochens mitkorrigieren. Ein zusätzlicher Varisationskeil bringt wenig. Die Rotation sollte dosiert werden, um einen Hallux varus zu vermeiden. Ob die bessere Röntgenkorrektur langfristig Rezidive verhindert, ist nach 6 Monaten noch offen."
   },
   {
-   "group": "Orthopädie · Lalevée et al., Bone Joint J 2026",
+   "group": "Orthopädische Paper · Lalevée et al., Bone Joint J 2026",
    "link": "https://doi.org/10.1302/0301-620X.108B12.BJJ-2026-0220.R2",
    "key": "A3.vergleich",
    "label": "Vergleichbare Studien",
@@ -215,7 +296,7 @@
    "text": "• Conti et al., Foot Ankle Int 2022 (PMID 34612760): Nach Lapidus-Arthrodese: Korrigierte Pronation ging mit besserer Funktion und viermal weniger Rezidiven einher. Bestätigt das Prinzip.\n• Lalevée et al., Foot Ankle Int 2023 (PMID 36859795): Metaanalyse distaler Osteotomien: nach mindestens 5 Jahren HVA über 15° bei 64 %. Zeigt, wie groß das Rezidivproblem ist.\n• Jeuken et al., Foot Ankle Int 2016 (PMID 27009063): RCT Chevron vs. Scarf nach 14 Jahren: Rezidive bei beiden Techniken häufig, keine überlegen. Ergänzend."
   },
   {
-   "group": "Traumatologie · Khaleel et al., J Orthop Trauma 2026",
+   "group": "Traumatologische Paper · Khaleel et al., J Orthop Trauma 2026",
    "link": "https://doi.org/10.1097/BOT.0000000000003296",
    "key": "B2.titel",
    "label": "Titel (Original)",
@@ -223,7 +304,7 @@
    "text": "Outcomes Following Early Weight Bearing in Syndesmotic Injuries: A Randomized Controlled Trial"
   },
   {
-   "group": "Traumatologie · Khaleel et al., J Orthop Trauma 2026",
+   "group": "Traumatologische Paper · Khaleel et al., J Orthop Trauma 2026",
    "link": "https://doi.org/10.1097/BOT.0000000000003296",
    "key": "B2.kern",
    "label": "Kernaussage (Newsletter und Seite)",
@@ -231,7 +312,7 @@
    "text": "Auch nach Suture-Button-Stabilisierung der Syndesmose scheint Frühbelastung ab 2 Wochen möglich. Die Fallzahl ist klein."
   },
   {
-   "group": "Traumatologie · Khaleel et al., J Orthop Trauma 2026",
+   "group": "Traumatologische Paper · Khaleel et al., J Orthop Trauma 2026",
    "link": "https://doi.org/10.1097/BOT.0000000000003296",
    "key": "B2.methodik",
    "label": "Methodik",
@@ -239,7 +320,7 @@
    "text": "Monozentrisches RCT (2019–2022). Patienten, die intraoperativ eine Syndesmosenstabilisierung mit einem Suture-Button brauchten, belasteten voll im Walker ab 2 oder ab 6 Wochen. Hauptzielgröße war der Erhalt der Reposition im beidseitigen CT nach einem Jahr."
   },
   {
-   "group": "Traumatologie · Khaleel et al., J Orthop Trauma 2026",
+   "group": "Traumatologische Paper · Khaleel et al., J Orthop Trauma 2026",
    "link": "https://doi.org/10.1097/BOT.0000000000003296",
    "key": "B2.ergebnisse",
    "label": "Ergebnisse",
@@ -247,7 +328,7 @@
    "text": "Ausgewertet wurden nur 39 Patienten (16 früh, 23 spät). Fehlreposition und Repositionsverlust im CT unterschieden sich nach einem Jahr nicht, ebenso Arthrosezeichen und Scores. Frühbelastung bedeutete nach 2 Wochen mehr Schmerz (VAS 4,6 vs. 2,8). Nach einem Jahr war die Dorsalextension aber besser (14° vs. 8°). Komplikationen traten bei 1 von 16 vs. 5 von 23 Patienten auf."
   },
   {
-   "group": "Traumatologie · Khaleel et al., J Orthop Trauma 2026",
+   "group": "Traumatologische Paper · Khaleel et al., J Orthop Trauma 2026",
    "link": "https://doi.org/10.1097/BOT.0000000000003296",
    "key": "B2.einordnung",
    "label": "Einordnung für die Praxis",
@@ -255,7 +336,7 @@
    "text": "Ein Repositionsverlust durch frühe Belastung nach Suture-Button zeigte sich nicht. Für die Praxis ist das ein Hinweis, noch kein Beleg: Die Gruppen sind sehr klein. Auf Stellschrauben lässt sich das Ergebnis nicht übertragen."
   },
   {
-   "group": "Traumatologie · Khaleel et al., J Orthop Trauma 2026",
+   "group": "Traumatologische Paper · Khaleel et al., J Orthop Trauma 2026",
    "link": "https://doi.org/10.1097/BOT.0000000000003296",
    "key": "B2.vergleich",
    "label": "Vergleichbare Studien",
@@ -263,7 +344,7 @@
    "text": "• Lazarow et al., Foot (Edinb) 2023 (PMID 37352790): Systematische Übersicht: bis dahin keine vergleichenden Studien, Reoperationsraten nach früher Teilbelastung 9–31 %. Khaleel liefert die ersten randomisierten Daten.\n• Al-Hourani et al., Injury 2019 (PMID 30826089): 86 Patienten nach Syndesmosenfixation: Frühbelastung ohne messbaren Repositionsverlust im Röntgen. Bestätigend.\n• Obremskey et al., J Orthop Trauma 2026 (in dieser Ausgabe) (PMID 42873990): Frühbelastung nach OSG-Fraktur ist sicher – untersucht wurden aber nur Frakturen ohne Syndesmosenfixation."
   },
   {
-   "group": "Traumatologie · Van Der Velden et al., Foot Ankle Surg 2026",
+   "group": "Traumatologische Paper · Van Der Velden et al., Foot Ankle Surg 2026",
    "link": "https://doi.org/10.1016/j.fas.2026.09.003",
    "key": "B6.titel",
    "label": "Titel (Original)",
@@ -271,7 +352,7 @@
    "text": "Unilateral CT systematically overestimates syndesmotic malreduction: Clinical implications of bilateral CT assessment after ankle fracture fixation"
   },
   {
-   "group": "Traumatologie · Van Der Velden et al., Foot Ankle Surg 2026",
+   "group": "Traumatologische Paper · Van Der Velden et al., Foot Ankle Surg 2026",
    "link": "https://doi.org/10.1016/j.fas.2026.09.003",
    "key": "B6.kern",
    "label": "Kernaussage (Newsletter und Seite)",
@@ -279,7 +360,7 @@
    "text": "Ohne Seitenvergleich im CT gilt die Syndesmose in knapp 12 % der Fälle fälschlich als fehlreponiert."
   },
   {
-   "group": "Traumatologie · Van Der Velden et al., Foot Ankle Surg 2026",
+   "group": "Traumatologische Paper · Van Der Velden et al., Foot Ankle Surg 2026",
    "link": "https://doi.org/10.1016/j.fas.2026.09.003",
    "key": "B6.methodik",
    "label": "Methodik",
@@ -287,7 +368,7 @@
    "text": "Retrospektive Studie mit 144 Patienten nach Syndesmosenstabilisierung und beidseitigem Low-Dose-CT am ersten Tag nach der Operation. Zwei verblindete Untersucher bewerteten erst nur die verletzte Seite, dann im Seitenvergleich."
   },
   {
-   "group": "Traumatologie · Van Der Velden et al., Foot Ankle Surg 2026",
+   "group": "Traumatologische Paper · Van Der Velden et al., Foot Ankle Surg 2026",
    "link": "https://doi.org/10.1016/j.fas.2026.09.003",
    "key": "B6.ergebnisse",
    "label": "Ergebnisse",
@@ -295,7 +376,7 @@
    "text": "In 15 % der Fälle änderte der Seitenvergleich das Urteil. 12 % galten einseitig als fehlreponiert, waren es im Vergleich aber nicht. 3 % wurden einseitig übersehen (p = 0,007). Im Seitenvergleich waren 38 % fehlreponiert; diese Patienten waren älter und hatten öfter eine Deltabandverletzung. Ob Stellschraube oder Suture-Button, machte keinen Unterschied."
   },
   {
-   "group": "Traumatologie · Van Der Velden et al., Foot Ankle Surg 2026",
+   "group": "Traumatologische Paper · Van Der Velden et al., Foot Ankle Surg 2026",
    "link": "https://doi.org/10.1016/j.fas.2026.09.003",
    "key": "B6.einordnung",
    "label": "Einordnung für die Praxis",
@@ -303,7 +384,7 @@
    "text": "Vor einer Revision wegen vermuteter Fehlreposition sollte ein Seitenvergleich vorliegen. Ein beidseitiges Low-Dose-CT bedeutet wenig zusätzliche Strahlung und kann unnötige Revisionen vermeiden. Grenzen: retrospektiv, nur 39 % hatten ein beidseitiges CT, kein Bezug zum klinischen Ergebnis."
   },
   {
-   "group": "Traumatologie · Van Der Velden et al., Foot Ankle Surg 2026",
+   "group": "Traumatologische Paper · Van Der Velden et al., Foot Ankle Surg 2026",
    "link": "https://doi.org/10.1016/j.fas.2026.09.003",
    "key": "B6.vergleich",
    "label": "Vergleichbare Studien",
@@ -311,7 +392,7 @@
    "text": "• Gardner et al., Foot Ankle Int 2006 (PMID 17054878): Im CT 52 % Fehlreposition, im Röntgen meist unerkannt. Zeigt, dass das CT mehr aufdeckt als das Röntgen.\n• Sagi et al., J Orthop Trauma 2012 (PMID 22357084): Beidseitiges CT nach 2 Jahren: Eine Fehlreposition (39 %) ging mit schlechterer Funktion einher. Zeigt, warum die richtige Diagnose zählt."
   },
   {
-   "group": "Traumatologie · Obremskey et al. (METRC), J Orthop Trauma 2026",
+   "group": "Traumatologische Paper · Obremskey et al. (METRC), J Orthop Trauma 2026",
    "link": "https://doi.org/10.1097/BOT.0000000000003299",
    "key": "B1.titel",
    "label": "Titel (Original)",
@@ -319,7 +400,7 @@
    "text": "A Prospective Randomized Trial to Assess Early versus Delayed Weight Bearing Following Operatively Treated Ankle Fractures in the United States"
   },
   {
-   "group": "Traumatologie · Obremskey et al. (METRC), J Orthop Trauma 2026",
+   "group": "Traumatologische Paper · Obremskey et al. (METRC), J Orthop Trauma 2026",
    "link": "https://doi.org/10.1097/BOT.0000000000003299",
    "key": "B1.kern",
    "label": "Kernaussage (Newsletter und Seite)",
@@ -327,7 +408,7 @@
    "text": "Belastung ab 2 Wochen nach OSG-Frakturosteosynthese führt nicht zu mehr Reoperationen als Belastung ab 6 Wochen."
   },
   {
-   "group": "Traumatologie · Obremskey et al. (METRC), J Orthop Trauma 2026",
+   "group": "Traumatologische Paper · Obremskey et al. (METRC), J Orthop Trauma 2026",
    "link": "https://doi.org/10.1097/BOT.0000000000003299",
    "key": "B1.methodik",
    "label": "Methodik",
@@ -335,7 +416,7 @@
    "text": "Multizentrisches RCT an 19 US-Traumazentren. Patienten nach Osteosynthese einer OSG-Fraktur belasteten ab 2 oder ab 6 Wochen. Fixierte Syndesmosenverletzungen waren ausgeschlossen. Ko-primäre Endpunkte waren Reoperation wegen Komplikation und Rückkehr an den Arbeitsplatz."
   },
   {
-   "group": "Traumatologie · Obremskey et al. (METRC), J Orthop Trauma 2026",
+   "group": "Traumatologische Paper · Obremskey et al. (METRC), J Orthop Trauma 2026",
    "link": "https://doi.org/10.1097/BOT.0000000000003299",
    "key": "B1.ergebnisse",
    "label": "Ergebnisse",
@@ -343,7 +424,7 @@
    "text": "418 Patienten. Reoperationen waren selten und gleich häufig (2,3 % früh vs. 3,4 % spät); die Frühbelastung war nicht unterlegen. Die Rückkehr an den Arbeitsplatz gelang nach median 54 vs. 69 Tagen; der Unterschied war nicht signifikant (HR 1,1; 95 %-KI 0,8–1,6)."
   },
   {
-   "group": "Traumatologie · Obremskey et al. (METRC), J Orthop Trauma 2026",
+   "group": "Traumatologische Paper · Obremskey et al. (METRC), J Orthop Trauma 2026",
    "link": "https://doi.org/10.1097/BOT.0000000000003299",
    "key": "B1.einordnung",
    "label": "Einordnung für die Praxis",
@@ -351,7 +432,7 @@
    "text": "Nach stabiler Osteosynthese ohne Syndesmosenfixation kann ab 2 Wochen belastet werden. Mehr Komplikationen sind nicht zu erwarten. Ein schnellerer Wiedereinstieg in den Beruf ist allerdings nicht belegt."
   },
   {
-   "group": "Traumatologie · Obremskey et al. (METRC), J Orthop Trauma 2026",
+   "group": "Traumatologische Paper · Obremskey et al. (METRC), J Orthop Trauma 2026",
    "link": "https://doi.org/10.1097/BOT.0000000000003299",
    "key": "B1.vergleich",
    "label": "Vergleichbare Studien",
@@ -359,7 +440,7 @@
    "text": "• Bretherton et al. (WAX), Lancet 2024 (PMID 38848738): 561 Patienten in 23 britischen Kliniken: Frühbelastung nicht unterlegen, OMAS nach 4 Monaten sogar besser (65,9 vs. 61,2), Komplikationen gleich. Bestätigend.\n• Dehghan et al., J Orthop Trauma 2016 (PMID 27045369): RCT: Frühe Belastung und Bewegung brachten nach 6 Wochen bessere Beweglichkeit und Funktion, ohne mehr Wundprobleme. Bestätigend."
   },
   {
-   "group": "Traumatologie · Achá et al., Injury 2026",
+   "group": "Traumatologische Paper · Achá et al., Injury 2026",
    "link": "https://doi.org/10.1016/j.injury.2026.113660",
    "key": "B3.titel",
    "label": "Titel (Original)",
@@ -367,7 +448,7 @@
    "text": "Fracture-related infection after lateral versus posterolateral approaches in AO/OTA type 44B fractures: A retrospective cohort study"
   },
   {
-   "group": "Traumatologie · Achá et al., Injury 2026",
+   "group": "Traumatologische Paper · Achá et al., Injury 2026",
    "link": "https://doi.org/10.1016/j.injury.2026.113660",
    "key": "B3.kern",
    "label": "Kernaussage (Newsletter und Seite)",
@@ -375,7 +456,7 @@
    "text": "Der posterolaterale Zugang bei Weber-B-Frakturen erhöht das Infektionsrisiko nicht."
   },
   {
-   "group": "Traumatologie · Achá et al., Injury 2026",
+   "group": "Traumatologische Paper · Achá et al., Injury 2026",
    "link": "https://doi.org/10.1016/j.injury.2026.113660",
    "key": "B3.methodik",
    "label": "Methodik",
@@ -383,7 +464,7 @@
    "text": "Retrospektive Kohortenstudie mit 427 Weber-B-Frakturen (AO/OTA 44B) an einem Level-1-Zentrum, lateraler vs. posterolateraler Zugang. Hauptzielgröße war die frakturassoziierte Infektion (FRI) nach Konsensusdefinition."
   },
   {
-   "group": "Traumatologie · Achá et al., Injury 2026",
+   "group": "Traumatologische Paper · Achá et al., Injury 2026",
    "link": "https://doi.org/10.1016/j.injury.2026.113660",
    "key": "B3.ergebnisse",
    "label": "Ergebnisse",
@@ -391,7 +472,7 @@
    "text": "Die Infektionsrate lag bei 3,3 % lateral und 3,1 % posterolateral (p = 0,92). Wundprobleme und Reoperationen waren ebenfalls gleich häufig. Der posterolaterale Zugang dauerte länger (90 vs. 70 min) und diente fast immer der Fixation des hinteren Kantenfragments. Auch diese Fixation erhöhte das Infektionsrisiko nicht. 13 der 14 Infektionen mussten revidiert werden."
   },
   {
-   "group": "Traumatologie · Achá et al., Injury 2026",
+   "group": "Traumatologische Paper · Achá et al., Injury 2026",
    "link": "https://doi.org/10.1016/j.injury.2026.113660",
    "key": "B3.einordnung",
    "label": "Einordnung für die Praxis",
@@ -399,7 +480,7 @@
    "text": "Der Zugang sollte sich nach der Fraktur richten, nicht nach der Sorge vor Infektionen. Wer das hintere Kantenfragment direkt fixieren will, nimmt dafür kein höheres Infektionsrisiko in Kauf. Grenzen: retrospektiv, monozentrisch, nicht randomisiert; bei niedriger Infektionsrate geringe Aussagekraft für kleine Unterschiede."
   },
   {
-   "group": "Traumatologie · Achá et al., Injury 2026",
+   "group": "Traumatologische Paper · Achá et al., Injury 2026",
    "link": "https://doi.org/10.1016/j.injury.2026.113660",
    "key": "B3.vergleich",
    "label": "Vergleichbare Studien",
@@ -407,7 +488,7 @@
    "text": "• Wenger et al., Injury 2021 (PMID 33879339): 453 Weber-B-Frakturen: posterolaterale Platte mit weniger Reoperationen (13 % vs. 24 %), Komplikationen gleich häufig. Bestätigend.\n• Little et al., Foot Ankle Int 2013 (PMID 23447507): 112 Patienten mit posterolateralem Zugang: Infektionsrate 4,4 %, Reoperationen 12,5 %. Vergleichbare Größenordnung.\n• Herbosa et al., Foot Ankle Int 2023 (PMID 36946551): Zwei Fenster statt einem Zugang: mehr frühe Wundprobleme (32 % vs. 12 %), gleich viele Infektionen. Hinweis auf die Rolle der Schnittführung."
   },
   {
-   "group": "Meistzitiert 2025 · McDonald et al., Foot Ankle Int 2025",
+   "group": "Meistzitierte Paper 2025 · McDonald et al., Foot Ankle Int 2025",
    "link": "https://doi.org/10.1177/10711007251325841",
    "key": "C15.titel",
    "label": "Titel (Original)",
@@ -415,7 +496,7 @@
    "text": "Open Reduction and Internal Fixation vs Primary Tibiotalocalcaneal Hindfoot Nailing for Ankle Fractures in Elderly Patients: A Systematic Review and Meta-analysis"
   },
   {
-   "group": "Meistzitiert 2025 · McDonald et al., Foot Ankle Int 2025",
+   "group": "Meistzitierte Paper 2025 · McDonald et al., Foot Ankle Int 2025",
    "link": "https://doi.org/10.1177/10711007251325841",
    "key": "C15.kern",
    "label": "Kernaussage (Newsletter und Seite)",
@@ -423,7 +504,7 @@
    "text": "Der primäre TTC-Nagel ist beim älteren Patienten eine vertretbare Alternative zur Plattenosteosynthese."
   },
   {
-   "group": "Meistzitiert 2025 · McDonald et al., Foot Ankle Int 2025",
+   "group": "Meistzitierte Paper 2025 · McDonald et al., Foot Ankle Int 2025",
    "link": "https://doi.org/10.1177/10711007251325841",
    "key": "C15.methodik",
    "label": "Methodik",
@@ -431,7 +512,7 @@
    "text": "Systematische Übersicht und Metaanalyse nach PRISMA. Eingeschlossen wurden vergleichende Studien mit Patienten über 65 Jahren, TTC-Nagel vs. Plattenosteosynthese."
   },
   {
-   "group": "Meistzitiert 2025 · McDonald et al., Foot Ankle Int 2025",
+   "group": "Meistzitierte Paper 2025 · McDonald et al., Foot Ankle Int 2025",
    "link": "https://doi.org/10.1177/10711007251325841",
    "key": "C15.ergebnisse",
    "label": "Ergebnisse",
@@ -439,7 +520,7 @@
    "text": "Fünf Studien mit 296 Patienten (127 Nagel, 169 Platte), darunter nur ein RCT. Oberflächliche Infektionen waren mit dem Nagel seltener (2,1 % vs. 10,2 %; RR 0,26). Tiefe Infektionen, Implantatversagen, Pseudarthrosen, Reoperationen (13,5 % vs. 16,8 %), Liegedauer und Rückkehr zur Mobilität unterschieden sich nicht. Funktionswerte wurden zu selten berichtet."
   },
   {
-   "group": "Meistzitiert 2025 · McDonald et al., Foot Ankle Int 2025",
+   "group": "Meistzitierte Paper 2025 · McDonald et al., Foot Ankle Int 2025",
    "link": "https://doi.org/10.1177/10711007251325841",
    "key": "C15.einordnung",
    "label": "Einordnung für die Praxis",
@@ -447,7 +528,7 @@
    "text": "Bei fragilen Patienten mit kritischen Weichteilen, Diabetes oder Neuropathie ist der primäre TTC-Nagel eine vertretbare Alternative. Er erlaubt meist die sofortige Belastung. Offen bleibt, was die Überbrückung des Subtalargelenks langfristig bedeutet. Die Evidenz ist dünn."
   },
   {
-   "group": "Meistzitiert 2025 · McDonald et al., Foot Ankle Int 2025",
+   "group": "Meistzitierte Paper 2025 · McDonald et al., Foot Ankle Int 2025",
    "link": "https://doi.org/10.1177/10711007251325841",
    "key": "C15.vergleich",
    "label": "Vergleichbare Studien",
@@ -455,7 +536,7 @@
    "text": "• Georgiannos et al., Injury 2017 (PMID 27908492): Das einzige RCT der Metaanalyse: weniger Komplikationen mit Nagel (8 % vs. 33 %), OMAS gleich. Bestätigend.\n• Willett et al. (AIM), JAMA 2016 (PMID 27727383): 620 Patienten über 60 Jahre: eng anmodellierter Gips so gut wie Operation, mit weniger Infektionen. Erinnert daran, dass auch die konservative Therapie eine Alternative ist."
   },
   {
-   "group": "Meistzitiert 2025 · de Cesar Netto et al., J Bone Joint Surg Am 2025",
+   "group": "Meistzitierte Paper 2025 · de Cesar Netto et al., J Bone Joint Surg Am 2025",
    "link": "https://doi.org/10.2106/jbjs.24.01619",
    "key": "C9.titel",
    "label": "Titel (Original)",
@@ -463,7 +544,7 @@
    "text": "From Asymptomatic Flatfoot to Progressive Collapsing Foot Deformity: Peritalar Subluxation Is the Main Driver of Symptoms"
   },
   {
-   "group": "Meistzitiert 2025 · de Cesar Netto et al., J Bone Joint Surg Am 2025",
+   "group": "Meistzitierte Paper 2025 · de Cesar Netto et al., J Bone Joint Surg Am 2025",
    "link": "https://doi.org/10.2106/jbjs.24.01619",
    "key": "C9.kern",
    "label": "Kernaussage (Newsletter und Seite)",
@@ -471,7 +552,7 @@
    "text": "Nicht der flache Fuß an sich macht Beschwerden. Entscheidend ist die peritalare Subluxation."
   },
   {
-   "group": "Meistzitiert 2025 · de Cesar Netto et al., J Bone Joint Surg Am 2025",
+   "group": "Meistzitierte Paper 2025 · de Cesar Netto et al., J Bone Joint Surg Am 2025",
    "link": "https://doi.org/10.2106/jbjs.24.01619",
    "key": "C9.methodik",
    "label": "Methodik",
@@ -479,7 +560,7 @@
    "text": "Prospektive Vergleichsstudie mit beidseitigem belasteten CT (WBCT) in drei Gruppen: normaler Fuß, asymptomatischer Plattfuß und symptomatische PCFD. 3D-Analyse aller Deformitätsklassen A bis D."
   },
   {
-   "group": "Meistzitiert 2025 · de Cesar Netto et al., J Bone Joint Surg Am 2025",
+   "group": "Meistzitierte Paper 2025 · de Cesar Netto et al., J Bone Joint Surg Am 2025",
    "link": "https://doi.org/10.2106/jbjs.24.01619",
    "key": "C9.ergebnisse",
    "label": "Ergebnisse",
@@ -487,7 +568,7 @@
    "text": "561 Füße. Rückfußvalgus, Abduktion und Gewölbekollaps nahmen vom normalen Fuß über den Plattfuß bis zur PCFD stetig zu. Eine peritalare Subluxation mit verminderter Gelenküberdeckung und Sinus-tarsi-Impingement fand sich dagegen nur bei der PCFD. Bester Einzelprädiktor war die minimale Sinus-tarsi-Distanz: Unter 1,9 mm waren 82 % der Füße symptomatisch, darüber 29 %."
   },
   {
-   "group": "Meistzitiert 2025 · de Cesar Netto et al., J Bone Joint Surg Am 2025",
+   "group": "Meistzitierte Paper 2025 · de Cesar Netto et al., J Bone Joint Surg Am 2025",
    "link": "https://doi.org/10.2106/jbjs.24.01619",
    "key": "C9.einordnung",
    "label": "Einordnung für die Praxis",
@@ -495,7 +576,7 @@
    "text": "Wer einen Plattfuß im WBCT abklärt, sollte auf die Sinus-tarsi-Distanz und die Überdeckung der Subtalarfacetten achten. Diese Werte trennen den harmlosen vom pathologischen Plattfuß besser als klassische Winkel. In der OP-Planung steht damit die Korrektur der peritalaren Subluxation im Mittelpunkt. Grenzen: Querschnittsdesign, Gruppen nicht nach Alter gematcht."
   },
   {
-   "group": "Meistzitiert 2025 · de Cesar Netto et al., J Bone Joint Surg Am 2025",
+   "group": "Meistzitierte Paper 2025 · de Cesar Netto et al., J Bone Joint Surg Am 2025",
    "link": "https://doi.org/10.2106/jbjs.24.01619",
    "key": "C9.vergleich",
    "label": "Vergleichbare Studien",
@@ -503,7 +584,7 @@
    "text": "• Malicky et al., J Bone Joint Surg Am 2002 (PMID 12429762): Sinus-tarsi-Impingement bei 92 % der symptomatischen Plattfüße, bei Gesunden bei 0 %. Bestätigend.\n• de Cesar Netto et al., J Bone Joint Surg Am 2019 (PMID 31626008): Subluxation der mittleren Facette als Marker der peritalaren Subluxation (45 % vs. 5 % Unüberdeckung). Vorarbeit derselben Gruppe.\n• Ellis et al., Foot Ankle Int 2010 (PMID 20460061): Lateraler Rückfußschmerz bei PCFD ging mit subtalarer Arthrose und Impingement einher. Ergänzend."
   },
   {
-   "group": "Meistzitiert 2025 · Tausendfreund et al., Eur J Trauma Emerg Surg 2025",
+   "group": "Meistzitierte Paper 2025 · Tausendfreund et al., Eur J Trauma Emerg Surg 2025",
    "link": "https://doi.org/10.1007/s00068-025-02837-3",
    "key": "C10.titel",
    "label": "Titel (Original)",
@@ -511,7 +592,7 @@
    "text": "Post-operative infection following ankle fracture surgery: a current concepts review"
   },
   {
-   "group": "Meistzitiert 2025 · Tausendfreund et al., Eur J Trauma Emerg Surg 2025",
+   "group": "Meistzitierte Paper 2025 · Tausendfreund et al., Eur J Trauma Emerg Surg 2025",
    "link": "https://doi.org/10.1007/s00068-025-02837-3",
    "key": "C10.kern",
    "label": "Kernaussage (Newsletter und Seite)",
@@ -519,7 +600,7 @@
    "text": "Infektionen nach OSG-Osteosynthese sind häufig und verschlechtern das Ergebnis deutlich. Am meisten bringt die Prävention: früh operieren, Antibiotikaprophylaxe richtig timen, Blutzucker einstellen."
   },
   {
-   "group": "Meistzitiert 2025 · Tausendfreund et al., Eur J Trauma Emerg Surg 2025",
+   "group": "Meistzitierte Paper 2025 · Tausendfreund et al., Eur J Trauma Emerg Surg 2025",
    "link": "https://doi.org/10.1007/s00068-025-02837-3",
    "key": "C10.methodik",
    "label": "Methodik",
@@ -527,7 +608,7 @@
    "text": "Narrative Übersichtsarbeit ohne systematische Suche zu Definition, Häufigkeit, Risikofaktoren, Diagnostik, Therapie, Ergebnis und Prävention."
   },
   {
-   "group": "Meistzitiert 2025 · Tausendfreund et al., Eur J Trauma Emerg Surg 2025",
+   "group": "Meistzitierte Paper 2025 · Tausendfreund et al., Eur J Trauma Emerg Surg 2025",
    "link": "https://doi.org/10.1007/s00068-025-02837-3",
    "key": "C10.ergebnisse",
    "label": "Ergebnisse",
@@ -535,7 +616,7 @@
    "text": "Die Infektrate nach OSG-Osteosynthese liegt bei 1,5–17 %. Bei kompliziertem Diabetes erreicht sie bis 50 %, bei offener Fraktur 17 % tiefe Infektionen. Weitere Risikofaktoren sind Alter, Rauchen, Alkohol, Luxationsfraktur und lange Operationszeit. Diagnostisch zählt der CRP-Verlauf zwischen Tag 3 und 7, nicht der Einzelwert. Bei Revision sollen mindestens fünf tiefe Proben entnommen werden. Stabile Implantate mit Weichteildeckung können bleiben; Antibiotika meist 12 Wochen. Prävention: Operation innerhalb von 24 Stunden (Komplikationen 3,6 vs. 12,9 %), Cefazolin binnen 60 Minuten vor dem Schnitt, gute Blutzuckereinstellung."
   },
   {
-   "group": "Meistzitiert 2025 · Tausendfreund et al., Eur J Trauma Emerg Surg 2025",
+   "group": "Meistzitierte Paper 2025 · Tausendfreund et al., Eur J Trauma Emerg Surg 2025",
    "link": "https://doi.org/10.1007/s00068-025-02837-3",
    "key": "C10.einordnung",
    "label": "Einordnung für die Praxis",
@@ -543,7 +624,7 @@
    "text": "Eine gute Checkliste für die Station: Risikopatienten erkennen, früh operieren, Prophylaxe richtig timen, bei Infekt strukturiert vorgehen. Grenzen: narrativ, ohne Qualitätsbewertung der Quellen. Die Antibiotika-Empfehlungen folgen niederländischen Leitlinien."
   },
   {
-   "group": "Meistzitiert 2025 · Tausendfreund et al., Eur J Trauma Emerg Surg 2025",
+   "group": "Meistzitierte Paper 2025 · Tausendfreund et al., Eur J Trauma Emerg Surg 2025",
    "link": "https://doi.org/10.1007/s00068-025-02837-3",
    "key": "C10.vergleich",
    "label": "Vergleichbare Studien",
@@ -551,7 +632,7 @@
    "text": "• Metsemakers et al., Injury 2018 (PMID 28867644): Internationale Konsensusdefinition der FRI mit bestätigenden und hinweisenden Kriterien. Grundlage der Diagnostik.\n• Ovaska et al., J Bone Joint Surg Am 2013 (PMID 23426769): 1.923 Patienten: tiefe Infektion 6,8 %; Diabetes, Alkohol, Luxationsfraktur und falsch getimte Prophylaxe als Risikofaktoren. Bestätigend.\n• Achá et al., Injury 2026 (in dieser Ausgabe) (PMID 42766949): Infektrate 3,3 % nach FRI-Kriterien, unabhängig vom Zugang. Aktuelle Daten aus der Praxis."
   },
   {
-   "group": "Meistzitiert 2025 · Lewis et al., Bone Joint J 2025",
+   "group": "Meistzitierte Paper 2025 · Lewis et al., Bone Joint J 2025",
    "link": "https://doi.org/10.1302/0301-620x.107b1.bjj-2024-0597.r2",
    "key": "C2.titel",
    "label": "Titel (Original)",
@@ -559,7 +640,7 @@
    "text": "Current concepts of fourth-generation minimally invasive and open hallux valgus surgery"
   },
   {
-   "group": "Meistzitiert 2025 · Lewis et al., Bone Joint J 2025",
+   "group": "Meistzitierte Paper 2025 · Lewis et al., Bone Joint J 2025",
    "link": "https://doi.org/10.1302/0301-620x.107b1.bjj-2024-0597.r2",
    "key": "C2.kern",
    "label": "Kernaussage (Newsletter und Seite)",
@@ -567,7 +648,7 @@
    "text": "Die minimalinvasive Hallux-valgus-Chirurgie der 4. Generation ist der offenen Scarf-Akin-Osteotomie klinisch ebenbürtig. Bei schwerer Deformität ist sie womöglich überlegen, Langzeitdaten fehlen aber."
   },
   {
-   "group": "Meistzitiert 2025 · Lewis et al., Bone Joint J 2025",
+   "group": "Meistzitierte Paper 2025 · Lewis et al., Bone Joint J 2025",
    "link": "https://doi.org/10.1302/0301-620x.107b1.bjj-2024-0597.r2",
    "key": "C2.methodik",
    "label": "Methodik",
@@ -575,7 +656,7 @@
    "text": "Narrative Übersichtsarbeit (Instructional Review): offene Scarf-Akin-Osteotomie im Vergleich mit der minimalinvasiven Technik (MIS) der 4. Generation."
   },
   {
-   "group": "Meistzitiert 2025 · Lewis et al., Bone Joint J 2025",
+   "group": "Meistzitierte Paper 2025 · Lewis et al., Bone Joint J 2025",
    "link": "https://doi.org/10.1302/0301-620x.107b1.bjj-2024-0597.r2",
    "key": "C2.ergebnisse",
    "label": "Ergebnisse",
@@ -583,7 +664,7 @@
    "text": "Die 4. Generation nutzt eine extraartikuläre distale Querosteotomie mit Verschiebung und Derotation, fixiert mit zwei Schrauben, eine davon bikortikal. Die Lernkurve liegt bei 21–46 Fällen. Vergleichsstudien zeigen gleiche klinische und radiologische Ergebnisse; MIS bringt kleinere Narben und weniger frühe Schmerzen. Bei schwerer Deformität erreichen MIS-Serien einen HVA von 10–12° aus etwa 45°. Komplikationen sind bei MIS häufiger (16,6 % vs. 7–8 %), vor allem durch störende Schrauben."
   },
   {
-   "group": "Meistzitiert 2025 · Lewis et al., Bone Joint J 2025",
+   "group": "Meistzitierte Paper 2025 · Lewis et al., Bone Joint J 2025",
    "link": "https://doi.org/10.1302/0301-620x.107b1.bjj-2024-0597.r2",
    "key": "C2.einordnung",
    "label": "Einordnung für die Praxis",
@@ -591,7 +672,7 @@
    "text": "MIS ist eine gleichwertige Alternative, sobald die Lernkurve absolviert ist. Vorteile zeigen sich vor allem bei schwerer Deformität und in der frühen Erholung. Dem stehen häufigere Materialentfernungen gegenüber. Die Autoren sind erfahrene MIS-Anwender mit offengelegten Industriekontakten; Langzeitdaten und RCTs fehlen weitgehend."
   },
   {
-   "group": "Meistzitiert 2025 · Lewis et al., Bone Joint J 2025",
+   "group": "Meistzitierte Paper 2025 · Lewis et al., Bone Joint J 2025",
    "link": "https://doi.org/10.1302/0301-620x.107b1.bjj-2024-0597.r2",
    "key": "C2.vergleich",
    "label": "Vergleichbare Studien",

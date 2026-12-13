@@ -215,7 +215,7 @@ details.abs summary .c{display:none}details.abs[open] summary .o{display:none}de
 </style>
 
 <style>
-.res-head{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;margin-bottom:20px}.res-head h2,.res-head .turn{line-height:1.2}
+.res-head{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;margin-bottom:20px}#docxBtn{margin-left:auto;align-self:center}.res-head h2,.res-head .turn{line-height:1.2}
 .res-head h2{font-size:26px;color:var(--blue)}
 .turn{font-size:15px;color:var(--mute)}.turn b{font-size:28px;color:var(--ink)}
 .open{font-size:14px;color:var(--mute);margin:-8px 0 18px}
@@ -279,6 +279,8 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding
 .nlpap dt{font-weight:700;color:var(--blue)}.nlpap dd{margin:0}
 @media(max-width:600px){.nlpap dl{grid-template-columns:minmax(0,1fr)}.nlpap dd{margin-bottom:6px}.nlbody{padding:4px 16px 20px}.nlhead{padding:14px 16px}}
 .nlp{white-space:pre-wrap;line-height:1.6}
+.nlh3{font-size:17px;font-weight:700;color:var(--ink);margin:16px 0 2px}
+.nlsec .cm{margin-top:4px}
 .nll{white-space:pre-wrap}
 .edw{display:block;position:relative}
 dd .edw{display:inline}
@@ -317,7 +319,7 @@ dd .edw:focus-within>.edmeta,dd .edw.show>.edmeta{display:flex}
 </section>
 
 <section class="view" id="v-redaktion">
-  <div class="res-head"><h2 id="redTitle">Newsletter-Entwurf</h2><div class="turn" id="redState"></div></div>
+  <div class="res-head"><h2 id="redTitle">Newsletter-Entwurf</h2><div class="turn" id="redState"></div><button class="btn" id="docxBtn" type="button">Als Word herunterladen</button></div>
   <div id="redBanner" class="closed" hidden></div>
   <p class="lead">Bitte lest und bearbeitet alle Texte – jede Rückmeldung von euch dreien zählt. Oben der Newsletter, darunter je Paper die Texte für die öffentliche Seite. Zum Ändern einfach in einen Text klicken und lostippen – beim Klick daneben wird automatisch gespeichert. Die Seite zeigt alle 45 Sekunden die Änderungen der anderen; geänderte Texte sind links markiert. Nach jeder Änderung muss neu freigegeben werden.</p>
   <label class="cleanv"><input type="checkbox" id="cleanView"> Ansicht ohne Bearbeitungshinweise</label>
@@ -589,10 +591,10 @@ const words = t => (String(t||"").trim().match(/\S+/g)||[]).length;
 const limitOf = f => /\.kern$/.test(f.key) ? 40 : /\.(methodik|findings|neu|relevanz)$/.test(f.key) ? 25 : 0;
 const ORDER = ["intro","news","studien","picks","schluss"];
 const SEC = {intro:"", news:"News aus dem Arbeitskreis", studien:"Studiengesuche", picks:"Paper Picks – Newsletter und öffentliche Seite", schluss:""};
-const CATN = {A:"Orthopädie", B:"Traumatologie", C:"Meistzitiert 2025"};
+const CATN = {A:"Orthopädische Paper", B:"Traumatologische Paper", C:"Meistzitierte Paper 2025"};
 const LINE = [["kern","Kernaussage"],["methodik","Methodik"],["ergebnisse","Ergebnisse"],["einordnung","Einordnung für die Praxis"],["vergleich","Vergleichbare Studien"],["findings","Key Findings"],["neu","Was ist neu"],["relevanz","Relevanz für den Alltag"]];
 const PHOLD = {intro:"Einleitung schreiben …", news:"Neuigkeiten aus dem Arbeitskreis schreiben …", studien:"Studiengesuche eintragen …", schluss:"Schlusssatz schreiben …"};
-const multi = k => ["intro","news","studien","schluss"].includes(k);
+const multi = k => ["intro","news","studien","schluss","pintro"].includes(k) || /^n\d+\.text$/.test(k);
 let roDraft = false;
 const edText = el => el.innerText.replace(/ /g," ").replace(/\n+$/,"");
 async function loadDraft(quiet){
@@ -625,14 +627,15 @@ function renderDraft(quiet){
     renderApprove(); return;
   }
   const by = k => d.fields.find(f => f.key===k);
+  const numbered = pre => { const out = []; for (let i = 1; d.fields.some(f => f.key.startsWith(`${pre}${i}.`)); i++) out.push(i); return out; };
   const papers = [];
   d.fields.forEach(f => { const m = f.key.match(/^([ABC]\d+)\.(\w+)$/); if (!m) return; let p = papers.find(x=>x.id===m[1]); if (!p) { p = {id:m[1], group:f.group, link:f.link||"", f:{}}; papers.push(p); } if (f.link) p.link=f.link; p.f[m[2]] = f; });
   const sec = (key, inner, g) => `<section class="nls" data-sec="${key}">${SEC[key]?`<h2 class="nlh">${esc(SEC[key])}</h2>`:""}${inner}${g?cmts(g):""}</section>`;
   const parts = {
     intro: by("intro") ? sec("intro", ed(by("intro"),"div","nlp"), by("intro").group) : "",
-    news: by("news") ? sec("news", ed(by("news"),"div","nlp"), by("news").group) : "",
-    studien: by("studien") ? sec("studien", ed(by("studien"),"div","nlp"), by("studien").group) : "",
-    picks: papers.length ? sec("picks", `<p class="nlsub">Die Kernaussage steht im Newsletter, alle Abschnitte erscheinen auf der <a href="../?r=${esc(String(me.round||DATA.meta.round||"").replace("/","-"))}" target="_blank" rel="noopener">öffentlichen Seite ↗</a>. ${papers.length} Arbeiten, ausgewählt vom Arbeitskreis – je Kategorie die vier mit den meisten Stimmen.</p>` +
+    news: by("news") ? sec("news", ed(by("news"),"div","nlp") + numbered("n").map(i => `<div class="nlsec">${by(`n${i}.titel`)?ed(by(`n${i}.titel`),"h3","nlh3"):""}${by(`n${i}.text`)?ed(by(`n${i}.text`),"div","nlp"):""}${cmts(by(`n${i}.titel`)?.group||"")}</div>`).join(""), by("news").group) : "",
+    studien: by("studien") ? sec("studien", ed(by("studien"),"div","nlp") + numbered("s").map(i => { const t = by(`s${i}.titel`), w = by(`s${i}.wer`); return `<article class="nlpap">${t?ed(t,"h4","nlt"):""}<div class="nlcite">${w?ed(w,"span","nll"):""}</div>${(t&&t.link)?`<div class="nlcite"><a href="${esc(safeUrl(t.link))}" target="_blank" rel="noopener">Details auf der Seite ↗</a></div>`:""}</article>`; }).join(""), by("studien").group) : "",
+    picks: papers.length ? sec("picks", `<p class="nlsub">Die Kernaussage steht im Newsletter, alle Abschnitte erscheinen auf der <a href="../?r=${esc(String(me.round||DATA.meta.round||"").replace("/","-"))}" target="_blank" rel="noopener">öffentlichen Seite ↗</a>. ${papers.length} Arbeiten, ausgewählt vom Arbeitskreis – je Kategorie die vier mit den meisten Stimmen.</p>${by("pintro")?ed(by("pintro"),"div","nlp"):""}` +
       ["A","B","C"].map(c => { const ps = papers.filter(p=>p.id[0]===c); if (!ps.length) return "";
         return `<h3 class="nlc">${CATN[c]}</h3>` + ps.map(p => `<article class="nlpap">
           ${p.f.titel?ed(p.f.titel,"h4","nlt"):""}
@@ -836,6 +839,76 @@ $("redBody").addEventListener("click", async e => {
 });
 $("redBody").addEventListener("keydown", e => { if (e.key==="Enter" && e.target.matches(".cadd input")) { e.preventDefault(); e.target.parentElement.querySelector("button").click(); } });
 $("cleanView").addEventListener("change", e => $("redBody").classList.toggle("clean", e.target.checked));
+/* ---------- Newsletter als Word-Datei (so, wie ihn das Sekretariat bekommt) ---------- */
+const PUB = "https://daf-ak-wissenschaft.github.io/";
+function crc32(b){ let c, t = crc32.t; if (!t) { t = crc32.t = []; for (let n = 0; n < 256; n++) { c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } } c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = t[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zip(files){ /* einfache ZIP-Datei ohne Kompression */
+  const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+  const u16 = n => [n & 255, (n >>> 8) & 255], u32 = n => [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255];
+  for (const [name, text] of files) {
+    const nb = enc.encode(name), db = enc.encode(text), crc = crc32(db);
+    const head = [...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(db.length), ...u32(db.length), ...u16(nb.length), ...u16(0)];
+    parts.push(new Uint8Array([...u32(0x04034b50), ...head]), nb, db);
+    cen.push(new Uint8Array([...u32(0x02014b50), ...u16(20), ...head, ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)]), nb);
+    off += 30 + nb.length + db.length;
+  }
+  const cs = cen.reduce((n, a) => n + a.length, 0);
+  return new Blob([...parts, ...cen, new Uint8Array([...u32(0x06054b50), ...u16(0), ...u16(0), ...u16(files.length), ...u16(files.length), ...u32(cs), ...u32(off), ...u16(0)])], {type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+}
+function newsletterDocx(){
+  const d = DRAFT, val = k => (d.fields.find(f => f.key === k) || {}).text || "", has = k => d.fields.some(f => f.key === k);
+  const round = me.round || DATA.meta.round || "", slug = round.replace("/", "-");
+  const x = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const rels = []; const link = (url, text) => { rels.push(url); return `<w:hyperlink r:id="rL${rels.length}"><w:r><w:rPr><w:rStyle w:val="Hyperlink"/></w:rPr><w:t xml:space="preserve">${x(text)}</w:t></w:r></w:hyperlink>`; };
+  const run = (t, o = {}) => `<w:r>${o.b || o.i ? `<w:rPr>${o.b ? "<w:b/>" : ""}${o.i ? "<w:i/>" : ""}</w:rPr>` : ""}<w:t xml:space="preserve">${x(t)}</w:t></w:r>`;
+  const P = (inner, style) => `<w:p>${style ? `<w:pPr><w:pStyle w:val="${style}"/></w:pPr>` : ""}${inner}</w:p>`;
+  const br = "<w:r><w:br/></w:r>";
+  const isB = l => /^\s*[•\-–]\s/.test(l);
+  const text = t => String(t).trim().split(/\n\s*\n/).map(block => { const out = []; let buf = [];
+    const flush = () => { if (buf.length) out.push(P(buf.map(l => run(l)).join(br))); buf = []; };
+    block.split("\n").forEach(l => { if (isB(l)) { flush(); out.push(P('<w:r><w:t>•</w:t><w:tab/></w:r>' + run(l.replace(/^\s*[•\-–]\s+/, "")), "Aufzaehlung")); } else buf.push(l); });
+    flush(); return out.join(""); }).join("");
+  const body = [];
+  body.push(P(run(`D.A.F. Arbeitskreis Wissenschaft · Newsletter ${round}`), "Heading1"));
+  if (has("intro")) body.push(text(val("intro")));
+  if (has("news")) { body.push(P(run("News aus dem Arbeitskreis"), "Heading2"), text(val("news")));
+    for (let i = 1; has(`n${i}.titel`) || has(`n${i}.text`); i++) body.push(P(run(val(`n${i}.titel`)), "Heading3"), text(val(`n${i}.text`))); }
+  if (has("studien")) { body.push(P(run("Studiengesuche"), "Heading2"), text(val("studien")));
+    for (let i = 1; has(`s${i}.titel`); i++) body.push(P(run(val(`s${i}.titel`), {b:1}) + br + run(val(`s${i}.wer`)) + br + link(PUB + "#studiengesuche", "Details lesen →"))); }
+  const papers = [];
+  d.fields.forEach(f => { const m = f.key.match(/^([ABC]\d+)\.(\w+)$/); if (!m) return; let p = papers.find(q => q.id === m[1]); if (!p) papers.push(p = {id: m[1], cite: f.group.split(" · ").slice(1).join(" · "), f: {}}); p.f[m[2]] = f.text; });
+  if (papers.length) { body.push(P(run("Paper Picks"), "Heading2"));
+    if (has("pintro")) body.push(text(val("pintro")));
+    ["A","B","C"].forEach(c => { const ps = papers.filter(p => p.id[0] === c); if (!ps.length) return;
+      body.push(P(run(CATN[c]), "Heading3"));
+      ps.forEach((p, i) => body.push(P(run(`${i + 1}. `, {b:1}) + run(p.f.titel || "", {b:1}) + br + run(p.cite.replace(/, /, " · ")) + br + run(p.f.kern || "") + br + link(`${PUB}?r=${slug}#${p.id}`, "Zusammenfassung lesen →"), "Eintrag"))); }); }
+  if (has("schluss")) body.push(P(run("Zum Schluss"), "Heading2"), text(val("schluss")));
+  const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${body.join("")}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const H = (id, name, sz, color, lvl) => `<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${name}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="${lvl ? 240 : 0}" w:after="80"/><w:outlineLvl w:val="${lvl}"/></w:pPr><w:rPr><w:b/><w:color w:val="${color}"/><w:sz w:val="${sz}"/></w:rPr></w:style>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/><w:sz w:val="22"/><w:lang w:val="de-DE"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>
+<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>${H("Heading1","heading 1",32,"0055A9",0)}${H("Heading2","heading 2",28,"0055A9",1)}${H("Heading3","heading 3",24,"000000",2)}
+<w:style w:type="paragraph" w:styleId="Aufzaehlung"><w:name w:val="Aufzählung"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="40"/><w:ind w:left="360" w:hanging="360"/></w:pPr></w:style>
+<w:style w:type="paragraph" w:styleId="Eintrag"><w:name w:val="Eintrag"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="200"/></w:pPr></w:style>
+<w:style w:type="character" w:styleId="Hyperlink"><w:name w:val="Hyperlink"/><w:rPr><w:color w:val="0055A9"/><w:u w:val="single"/></w:rPr></w:style></w:styles>`;
+  const R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+  return zip([
+    ["[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`],
+    ["_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="word/document.xml"/></Relationships>`],
+    ["word/_rels/document.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rSt" Type="${R}/styles" Target="styles.xml"/>${rels.map((u, i) => `<Relationship Id="rL${i + 1}" Type="${R}/hyperlink" Target="${x(u)}" TargetMode="External"/>`).join("")}</Relationships>`],
+    ["word/document.xml", doc],
+    ["word/styles.xml", styles],
+  ]);
+}
+$("docxBtn").addEventListener("click", async () => {
+  const dirty = document.querySelector('#redBody .ed[data-dirty="1"]');
+  if (dirty) await saveField(dirty);
+  if (!DRAFT) return;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(newsletterDocx());
+  a.download = `AK Wissenschaft Newsletter ${(me.round || DATA.meta.round || "").replace("/", "-")} Entwurf.docx`;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+});
 $("apprBtn").addEventListener("click", async () => {
   const dirty = document.querySelector('#redBody .ed[data-dirty="1"]');
   if (dirty) await saveField(dirty);

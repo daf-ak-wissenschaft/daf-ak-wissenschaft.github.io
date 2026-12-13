@@ -874,14 +874,14 @@ function newsletterDocx(){
   if (has("news")) { body.push(P(run("News aus dem Arbeitskreis"), "Heading2"), text(val("news")));
     for (let i = 1; has(`n${i}.titel`) || has(`n${i}.text`); i++) body.push(P(run(val(`n${i}.titel`)), "Heading3"), text(val(`n${i}.text`))); }
   if (has("studien")) { body.push(P(run("Studiengesuche"), "Heading2"), text(val("studien")));
-    for (let i = 1; has(`s${i}.titel`); i++) body.push(P(run(val(`s${i}.titel`), {b:1}) + br + run(val(`s${i}.wer`)) + br + link(PUB + "#studiengesuche", "Details lesen →"))); }
+    for (let i = 1; has(`s${i}.titel`); i++) body.push(P(run(val(`s${i}.titel`), {b:1}) + br + run(val(`s${i}.wer`)) + br + run("Details: ") + link(PUB + "#studiengesuche", PUB + "#studiengesuche"))); }
   const papers = [];
   d.fields.forEach(f => { const m = f.key.match(/^([ABC]\d+)\.(\w+)$/); if (!m) return; let p = papers.find(q => q.id === m[1]); if (!p) papers.push(p = {id: m[1], cite: f.group.split(" · ").slice(1).join(" · "), f: {}}); p.f[m[2]] = f.text; });
   if (papers.length) { body.push(P(run("Paper Picks"), "Heading2"));
     if (has("pintro")) body.push(text(val("pintro")));
     ["A","B","C"].forEach(c => { const ps = papers.filter(p => p.id[0] === c); if (!ps.length) return;
       body.push(P(run(CATN[c]), "Heading3"));
-      ps.forEach((p, i) => body.push(P(run(`${i + 1}. `, {b:1}) + run(p.f.titel || "", {b:1}) + br + run(p.cite.replace(/, /, " · ")) + br + run(p.f.kern || "") + br + link(`${PUB}?r=${slug}#${p.id}`, "Zusammenfassung lesen →"), "Eintrag"))); }); }
+      ps.forEach((p, i) => body.push(P(run(`${i + 1}. `, {b:1}) + run(p.f.titel || "", {b:1}) + br + run(p.cite.replace(/, /, " · ")) + br + run(p.f.kern || "") + br + run("Zusammenfassung: ") + link(`${PUB}?r=${slug}#${p.id}`, `${PUB}?r=${slug}#${p.id}`), "Eintrag"))); }); }
   if (has("schluss")) body.push(P(run("Zum Schluss"), "Heading2"), text(val("schluss")));
   const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
   const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${body.join("")}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;

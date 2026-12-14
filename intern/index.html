@@ -929,11 +929,18 @@ $("apprBtn").addEventListener("click", async () => {
   $("round").textContent = DATA.meta.round; $("window").textContent = DATA.meta.window; $("deadline").textContent = fmtDate(DATA.meta.deadline);
   $("demoBar").hidden = !DEMO;
   const qk = new URLSearchParams(location.search).get("k");
-  if (qk) { store.set("code", qk); history.replaceState(null, "", location.pathname + location.hash); }
+  if (qk) store.set("code", qk);
+  else if (!DEMO && store.get("code", null)) history.replaceState(null, "", location.pathname + "?k=" + encodeURIComponent(store.get("code")) + location.hash);
   code = DEMO ? "demo" : (qk || store.get("code", null));
   if (!code) { showView(); return; }
-  try { me = await api("me"); }
-  catch(e) { $("gateH").textContent = "Dieser Link ist nicht gültig."; $("gateP").textContent = "Bitte den Link aus der aktuellen Einladungsmail verwenden oder dich beim Kernteam melden."; store.set("code", null); showView(); return; }
+  for (let i = 0; i < 3 && !me; i++) {
+    try { me = await api("me"); }
+    catch(e) {
+      if (e.data && e.data.error === "Ungültiger Link") { $("gateH").textContent = "Dieser Link ist nicht gültig."; $("gateP").textContent = "Bitte den Link aus der aktuellen Einladungsmail verwenden oder dich beim Kernteam melden."; store.set("code", null); showView(); return; }
+      if (i < 2) await new Promise(r => setTimeout(r, 1500 * (i + 1)));
+    }
+  }
+  if (!me) { $("gateH").textContent = "Die Verbindung hat gerade nicht geklappt."; $("gateP").innerHTML = 'Dein Link ist in Ordnung. Bitte <a href="javascript:location.reload()">die Seite neu laden</a> oder es in ein paar Minuten noch einmal versuchen.'; showView(); return; }
   if (me.deadline) $("deadline").textContent = fmtDate(me.deadline);
   const end = new Date(String(me.deadline||DATA.meta.deadline).slice(0,10)+"T23:59:59");
   closed = me.round !== DATA.meta.round ? false : Date.now() > end.getTime();

@@ -3,7 +3,7 @@
   "title": "Open-Access-Software zur automatischen CT-Segmentierung",
   "neu": true,
   "desc": "Geplant ist ein frei verfügbares Programm. Es segmentiert CT- und DVT-Datensätze automatisch und berechnet daraus Winkel, Strecken und Flächen. Ein erstes Modell steht bereits. Für das weitere Training werden halbautomatisch segmentierte Datensätze benötigt.",
-  "seek": "Studierende sowie Assistenzärztinnen und -ärzte, die 30–50 anonymisierte CT-Datensätze in 3D Slicer segmentieren",
+  "seek": "Studierende sowie AssistenzärztInnen, die 30–50 anonymisierte CT-Datensätze in 3D Slicer segmentieren",
   "eth": "beantragt",
   "start": "Q1/2027",
   "name": "Prof. Dr. med. Sebastian Baumbach",
@@ -13,7 +13,7 @@
  {
   "title": "Stabile oder instabile Syndesmosenverletzung? Differenzierung mit WBCT und DVT",
   "neu": true,
-  "desc": "Geplant ist eine prospektive multizentrische Studie. Eingeschlossen werden Patientinnen und Patienten, bei denen das MRT eine Ruptur des AiTFL bei intaktem PiTFL zeigt. WBCT bzw. DVT mit standardisiertem Stressmanöver sollen stabile 1-Band-Verletzungen von instabilen 2-Band-Verletzungen (AiTFL und IOL) trennen. Wird operiert, bestätigt ein 5-mm-Tasthaken die Instabilität arthroskopisch.",
+  "desc": "Geplant ist eine prospektive multizentrische Studie. Eingeschlossen werden PatientInnen, bei denen das MRT eine Ruptur des AiTFL bei intaktem PiTFL zeigt. WBCT bzw. DVT mit standardisiertem Stressmanöver sollen stabile 1-Band-Verletzungen von instabilen 2-Band-Verletzungen (AiTFL und IOL) trennen. Wird operiert, bestätigt ein 5-mm-Tasthaken die Instabilität arthroskopisch.",
   "seek": "Studienzentren mit WBCT oder DVT",
   "eth": "noch nicht beantragt",
   "start": "Q2/2027",
@@ -24,7 +24,7 @@
  {
   "title": "Osteosynthetische Versorgung der minimalinvasiven Chevron-/Akin-Osteotomie (MICA) mit einer Schraube? – eine vergleichende, prospektive Studie",
   "neu": true,
-  "desc": "Ziel der Studie ist der Vergleich der Ein- und Doppelschraubenosteosynthese bei minimalinvasiver Chevron-/Akin-Osteotomie (MICA) zur Korrektur des Hallux valgus. Primär wird die Nicht-Unterlegenheit der Einzelschraubenfixation hinsichtlich des MOXFQ-Index zwölf Monate postoperativ untersucht. Sekundär werden radiologische Ergebnisse, knöcherne Konsolidierung, klinisch-funktionelle Outcomes sowie Komplikations- und Revisionsraten verglichen.\n\nEs handelt sich um eine prospektive, randomisierte Nicht-Unterlegenheitsstudie mit laut Fallzahlplanung mindestens 146 Patientinnen und Patienten (73 pro Studienarm). Die Randomisierung erfolgt intraoperativ am Operationstag. Klinische und radiologische Verlaufskontrollen erfolgen nach sechs und zwölf Wochen sowie nach zwölf Monaten in den operierenden Kliniken.\n\nEingeschlossen werden volljährige Patientinnen und Patienten mit Hallux valgus und Indikation zur MICA sowie schriftlicher Einwilligung. Ausschlusskriterien sind Rollstuhlpflichtigkeit, Demenz, Hemiparese, neuromuskuläre Erkrankungen, Polyneuropathie, Osteoporose und Vulnerabilität gemäß Deklaration von Helsinki.",
+  "desc": "Ziel der Studie ist der Vergleich der Ein- und Doppelschraubenosteosynthese bei minimalinvasiver Chevron-/Akin-Osteotomie (MICA) zur Korrektur des Hallux valgus. Primär wird die Nicht-Unterlegenheit der Einzelschraubenfixation hinsichtlich des MOXFQ-Index zwölf Monate postoperativ untersucht. Sekundär werden radiologische Ergebnisse, knöcherne Konsolidierung, klinisch-funktionelle Outcomes sowie Komplikations- und Revisionsraten verglichen.\n\nEs handelt sich um eine prospektive, randomisierte Nicht-Unterlegenheitsstudie mit laut Fallzahlplanung mindestens 146 PatientInnen (73 pro Studienarm). Die Randomisierung erfolgt intraoperativ am Operationstag. Klinische und radiologische Verlaufskontrollen erfolgen nach sechs und zwölf Wochen sowie nach zwölf Monaten in den operierenden Kliniken.\n\nEingeschlossen werden volljährige PatientInnen mit Hallux valgus und Indikation zur MICA sowie schriftlicher Einwilligung. Ausschlusskriterien sind Rollstuhlpflichtigkeit, Demenz, Hemiparese, neuromuskuläre Erkrankungen, Polyneuropathie, Osteoporose und Vulnerabilität gemäß Deklaration von Helsinki.",
   "seek": "Studienzentren, in denen die MICA zur Hallux-valgus-Korrektur etabliert ist, mit Erfahrung in der Einzelschraubenosteosynthese",
   "eth": "beantragt",
   "start": "02/2027",

@@ -1,7 +1,7 @@
 {
  "round": "Q1/2027",
  "title": "Paper Picks Q1/2027",
- "stand": "Endgültige Auswahl nach 8 von 8 Stimmen, 13.12.2026",
+ "stand": "Endgültige Fassung nach Redaktion durch das Kernteam, 16.12.2026",
  "window": "01.09.–30.11.2026",
  "cats": {
   "A": "Orthopädie",
@@ -18,7 +18,7 @@
    "design": "Registerstudie",
    "link": "https://doi.org/10.1302/0301-620X.108B12.BJJ-2026-0367.R2",
    "pmid": "43112894",
-   "kern": "Nach 15 Jahren sind 82 % der OSG-Prothesen in Schottland noch in situ. Das Implantatdesign bestimmt das Revisionsrisiko.",
+   "kern": "Nach 15 Jahren sind 82 % der OSG-Prothesen in Schottland noch in situ. Die Implantatauswahl bestimmt das Revisionsrisiko.",
    "basis": "Volltext",
    "methodik": "Retrospektive Auswertung des schottischen Endoprothesenregisters (2001–2024), verknüpft mit Krankenhaus- und Sterbedaten. Als Versagen galt jede Revision, jeder Komponentenwechsel einschließlich Inlay und die Konversion zur Arthrodese.",
    "ergebnisse": "1.264 Prothesen, medianes Alter 67 Jahre, mediane Nachbeobachtung 6,5 Jahre. Das Implantatüberleben betrug 96,6 % nach 5, 90,9 % nach 10 und 81,6 % nach 15 Jahren. Insgesamt wurden 6,7 % revidiert. Die vom Markt genommene Mobility-Prothese hatte ein fast doppelt so hohes Revisionsrisiko (aHR 1,80; 95 %-KI 1,06–3,05). Die STAR lag nach 15 Jahren bei 88,8 %. Alter, Geschlecht und soziale Lage hatten keinen Einfluss. Die jährlichen Fallzahlen stiegen von etwa 25 auf 125; für 2030 werden 120–180 erwartet.",
@@ -46,7 +46,7 @@
    "pmid": "42760183",
    "kern": "Chirurgische Entlastung und nicht abnehmbare kniehohe Orthesen heilen diabetische Fußulzera am zuverlässigsten.",
    "basis": "Volltext",
-   "methodik": "Netzwerk-Metaanalyse von 28 randomisierten Studien mit 2.016 Patienten. Verglichen wurden Orthesen, Schuhwerk, Filzpolster und chirurgische Entlastung gegen Standardversorgung. Zielgröße war die vollständige Abheilung.",
+   "methodik": "Netzwerk-Metaanalyse von 28 randomisierten Studien mit 2.016 PatientInnen. Verglichen wurden Orthesen, Schuhwerk, Filzpolster und chirurgische Entlastung (in den Studien v. a. Achillessehnenverlängerung und Beugesehnentenotomie) gegen Standardversorgung. Zielgröße war die vollständige Abheilung.",
    "ergebnisse": "Am häufigsten heilten Ulzera nach chirurgischer Entlastung (RR 1,47; 95 %-KI 1,12–1,94), mit Total Contact Cast (RR 1,36) und mit nicht abnehmbarem kniehohen Walker (RR 1,32). Alle drei waren abnehmbaren Walkern und Schuhwerk überlegen. Nicht abnehmbare Orthesen schlugen abnehmbare (RR 1,24). Ob knie- oder knöchelhoch, vorgefertigt oder maßgefertigt, machte keinen signifikanten Unterschied. Die Evidenz wurde als moderat eingestuft.",
    "einordnung": "Wo möglich, nicht abnehmbar entlasten. Ein vorgefertigter Walker, der mit Gips oder Verband fixiert wird, wirkt so gut wie der aufwendige Total Contact Cast. Bei korrigierbarer Ursache wie Spitzfuß oder Krallenzehen gehört die chirurgische Entlastung früh in die Planung. Grenzen: sehr unterschiedliche Operationen in einer Gruppe, Adhärenz selten berichtet.",
    "vergleich": [
@@ -77,8 +77,8 @@
    "pmid": "43046888",
    "kern": "Gastrocnemius-Release mit Dehnung bessert die chronische Plantarfasziitis deutlich. Eine Kontrollgruppe fehlt.",
    "basis": "Volltext",
-   "methodik": "Prospektive Fallserie ohne Kontrollgruppe an einem norwegischen Zentrum. Eingeschlossen wurden Patienten mit Beschwerden seit mindestens 12 Monaten, erfolgloser Dehnung über mindestens 3 Monate und positivem Silfverskiöld-Test. Nach der PMGR in Lokalanästhesie folgten Vollbelastung und tägliches Dehnen.",
-   "ergebnisse": "Alle 151 Patienten wurden nach 2 Jahren nachuntersucht. Der MOxFQ fiel von median 64 auf 16 Punkte, der Schmerz von VAS 7 auf 1. 85 % besserten sich klinisch relevant, nur 2,6 % verschlechterten sich. Komplikationen waren selten: je 1,3 % oberflächliche Infektion und Suralisneuritis, keine Reoperation. Die Dorsalextension stieg nach 12 Wochen um 4°, lag nach 2 Jahren aber wieder beim Ausgangswert. Beidseitige Beschwerden gingen mit schlechteren Ergebnissen einher.",
+   "methodik": "Prospektive Fallserie ohne Kontrollgruppe an einem norwegischen Zentrum. Eingeschlossen wurden PatientInnen mit Beschwerden seit mindestens 12 Monaten, erfolgloser Dehnung über mindestens 3 Monate und positivem Silfverskiöld-Test. Nach der PMGR in Lokalanästhesie folgten Vollbelastung und tägliches Dehnen.",
+   "ergebnisse": "Alle 151 PatientInnen wurden nach 2 Jahren nachuntersucht. Der MOxFQ fiel von median 64 auf 16 Punkte, der Schmerz von VAS 7 auf 1. 85 % besserten sich klinisch relevant, nur 2,6 % verschlechterten sich. Komplikationen waren selten: je 1,3 % oberflächliche Infektion und Suralisneuritis, keine Reoperation. Die Dorsalextension stieg nach 12 Wochen um 4°, lag nach 2 Jahren aber wieder beim Ausgangswert. Beidseitige Beschwerden gingen mit schlechteren Ergebnissen einher.",
    "einordnung": "Die PMGR ist ein kleiner Eingriff in Lokalanästhesie mit wenigen Komplikationen. Sie ist eine sinnvolle Option bei therapieresistenter Plantarfasziitis mit Wadenverkürzung. Ohne Kontrollgruppe bleibt der Anteil des Spontanverlaufs aber offen. Dass die Dorsalextension nicht anhält, spricht gegen eine rein mechanische Erklärung.",
    "vergleich": [
     {
@@ -89,7 +89,7 @@
     {
      "cite": "Riiser et al., Foot Ankle Int 2024",
      "pmid": "37902240",
-     "text": "6-Jahres-Ergebnisse desselben RCT: Der Vorteil hält an (VAS 2,5 vs. 5,5), bei der Dorsalextension gibt es keinen Unterschied. Bestätigend."
+     "text": "6-Jahres-Ergebnisse dieses RCT von Molund (nicht der hier besprochenen Fallserie): Der Vorteil hält an (VAS 2,5 vs. 5,5), bei der Dorsalextension gibt es keinen Unterschied. Bestätigend."
     },
     {
      "cite": "Gamba et al., Foot Ankle Int 2020",
@@ -109,8 +109,8 @@
    "basis": "Volltext",
    "kern": "Ein zusätzlicher Supinationskeil in der Chevron-Osteotomie verbessert die radiologische Korrektur des Hallux valgus. Klinisch gibt es nach sechs Monaten keinen Unterschied.",
    "methodik": "Multizentrisches RCT mit vier Armen an 6 französischen Zentren: Chevron allein, mit Supinationskeil, mit Varisationskeil oder mit beidem, jeweils mit Akin. Verblindete Röntgenauswertung vor und 6 Monate nach der Operation.",
-   "ergebnisse": "450 von 497 Patienten wurden ausgewertet. Im primären Endpunkt (IMA ≥ 10° und HVA ≥ 15°) gab es keinen Unterschied. Ein HVA ≥ 15° bestand aber nach Chevron allein bei 30 %, mit Supinationskeil nur bei 9 %. Mit Supination waren HVA (7° vs. 10°) und DMAA kleiner, die Sesambeine besser zentriert. Der Varisationskeil verbesserte nur den DMAA. AOFAS (88–91 Punkte), Zufriedenheit und Komplikationen waren gleich. Ein Hallux varus trat mit Supination tendenziell häufiger auf (12 % vs. 6 %; p = 0,053).",
-   "einordnung": "Wer distal korrigiert, sollte die Pronation des ersten Mittelfußknochens mitkorrigieren. Ein zusätzlicher Varisationskeil bringt wenig. Die Rotation sollte dosiert werden, um einen Hallux varus zu vermeiden. Ob die bessere Röntgenkorrektur langfristig Rezidive verhindert, ist nach 6 Monaten noch offen.",
+   "ergebnisse": "450 von 497 PatientInnen wurden ausgewertet. Im primären Endpunkt (IMA ≥ 10° und HVA ≥ 15°) gab es keinen Unterschied. Ein HVA ≥ 15° bestand aber nach Chevron allein bei 30 %, mit Supinationskeil nur bei 9 %. Mit Supination waren HVA (7° vs. 10°) und DMAA kleiner, die Sesambeine besser zentriert. Der Varisationskeil verbesserte nur den DMAA. AOFAS (88–91 Punkte), Zufriedenheit und Komplikationen waren gleich. Ein Hallux varus trat mit Supination tendenziell häufiger auf (12 % vs. 6 %; p = 0,053).",
+   "einordnung": "Wer distal in offener Technik korrigiert, sollte die Pronation des ersten Mittelfußknochens mitkorrigieren. Ein zusätzlicher Varisationskeil bringt wenig. Die Rotation sollte dosiert werden, um einen Hallux varus zu vermeiden. Ob die bessere Röntgenkorrektur langfristig Rezidive verhindert, ist nach 6 Monaten noch offen.",
    "vergleich": [
     {
      "cite": "Conti et al., Foot Ankle Int 2022",
@@ -139,8 +139,8 @@
    "pmid": "42831579",
    "kern": "Auch nach Suture-Button-Stabilisierung der Syndesmose scheint Frühbelastung ab 2 Wochen möglich. Die Fallzahl ist klein.",
    "basis": "Volltext",
-   "methodik": "Monozentrisches RCT (2019–2022). Patienten, die intraoperativ eine Syndesmosenstabilisierung mit einem Suture-Button brauchten, belasteten voll im Walker ab 2 oder ab 6 Wochen. Hauptzielgröße war der Erhalt der Reposition im beidseitigen CT nach einem Jahr.",
-   "ergebnisse": "Ausgewertet wurden nur 39 Patienten (16 früh, 23 spät). Fehlreposition und Repositionsverlust im CT unterschieden sich nach einem Jahr nicht, ebenso Arthrosezeichen und Scores. Frühbelastung bedeutete nach 2 Wochen mehr Schmerz (VAS 4,6 vs. 2,8). Nach einem Jahr war die Dorsalextension aber besser (14° vs. 8°). Komplikationen traten bei 1 von 16 vs. 5 von 23 Patienten auf.",
+   "methodik": "Monozentrisches RCT (2019–2022). PatientInnen, die intraoperativ eine Syndesmosenstabilisierung mit einem Suture-Button brauchten, belasteten voll im Walker ab 2 oder ab 6 Wochen. Hauptzielgröße war der Erhalt der Reposition im beidseitigen CT nach einem Jahr.",
+   "ergebnisse": "Ausgewertet wurden nur 39 PatientInnen (16 früh, 23 spät). Fehlreposition und Repositionsverlust im CT unterschieden sich nach einem Jahr nicht, ebenso Arthrosezeichen und Scores. Frühbelastung bedeutete nach 2 Wochen mehr Schmerz (VAS 4,6 vs. 2,8). Nach einem Jahr war die Dorsalextension aber besser (14° vs. 8°). Komplikationen traten bei 1 von 16 vs. 5 von 23 PatientInnen auf.",
    "einordnung": "Ein Repositionsverlust durch frühe Belastung nach Suture-Button zeigte sich nicht. Für die Praxis ist das ein Hinweis, noch kein Beleg: Die Gruppen sind sehr klein. Auf Stellschrauben lässt sich das Ergebnis nicht übertragen.",
    "vergleich": [
     {
@@ -151,7 +151,7 @@
     {
      "cite": "Al-Hourani et al., Injury 2019",
      "pmid": "30826089",
-     "text": "86 Patienten nach Syndesmosenfixation: Frühbelastung ohne messbaren Repositionsverlust im Röntgen. Bestätigend."
+     "text": "86 PatientInnen nach Syndesmosenfixation: Frühbelastung ohne messbaren Repositionsverlust im Röntgen. Bestätigend."
     },
     {
      "cite": "Obremskey et al., J Orthop Trauma 2026 (in dieser Ausgabe)",
@@ -170,8 +170,8 @@
    "pmid": "42722605",
    "kern": "Ohne Seitenvergleich im CT gilt die Syndesmose in knapp 12 % der Fälle fälschlich als fehlreponiert.",
    "basis": "Volltext",
-   "methodik": "Retrospektive Studie mit 144 Patienten nach Syndesmosenstabilisierung und beidseitigem Low-Dose-CT am ersten Tag nach der Operation. Zwei verblindete Untersucher bewerteten erst nur die verletzte Seite, dann im Seitenvergleich.",
-   "ergebnisse": "In 15 % der Fälle änderte der Seitenvergleich das Urteil. 12 % galten einseitig als fehlreponiert, waren es im Vergleich aber nicht. 3 % wurden einseitig übersehen (p = 0,007). Im Seitenvergleich waren 38 % fehlreponiert; diese Patienten waren älter und hatten öfter eine Deltabandverletzung. Ob Stellschraube oder Suture-Button, machte keinen Unterschied.",
+   "methodik": "Retrospektive Studie mit 144 PatientInnen nach Syndesmosenstabilisierung und beidseitigem Low-Dose-CT am ersten Tag nach der Operation. Zwei verblindete UntersucherInnen bewerteten erst nur die verletzte Seite, dann im Seitenvergleich.",
+   "ergebnisse": "In 15 % der Fälle änderte der Seitenvergleich das Urteil. 12 % galten einseitig als fehlreponiert, waren es im Vergleich aber nicht. 3 % wurden einseitig übersehen (p = 0,007). Im Seitenvergleich waren 38 % fehlreponiert; diese PatientInnen waren älter und hatten öfter eine Deltabandverletzung. Ob Stellschraube oder Suture-Button, machte keinen Unterschied.",
    "einordnung": "Vor einer Revision wegen vermuteter Fehlreposition sollte ein Seitenvergleich vorliegen. Ein beidseitiges Low-Dose-CT bedeutet wenig zusätzliche Strahlung und kann unnötige Revisionen vermeiden. Grenzen: retrospektiv, nur 39 % hatten ein beidseitiges CT, kein Bezug zum klinischen Ergebnis.",
    "vergleich": [
     {
@@ -196,14 +196,14 @@
    "pmid": "42873990",
    "kern": "Belastung ab 2 Wochen nach OSG-Frakturosteosynthese führt nicht zu mehr Reoperationen als Belastung ab 6 Wochen.",
    "basis": "Volltext",
-   "methodik": "Multizentrisches RCT an 19 US-Traumazentren. Patienten nach Osteosynthese einer OSG-Fraktur belasteten ab 2 oder ab 6 Wochen. Fixierte Syndesmosenverletzungen waren ausgeschlossen. Ko-primäre Endpunkte waren Reoperation wegen Komplikation und Rückkehr an den Arbeitsplatz.",
-   "ergebnisse": "418 Patienten. Reoperationen waren selten und gleich häufig (2,3 % früh vs. 3,4 % spät); die Frühbelastung war nicht unterlegen. Die Rückkehr an den Arbeitsplatz gelang nach median 54 vs. 69 Tagen; der Unterschied war nicht signifikant (HR 1,1; 95 %-KI 0,8–1,6).",
+   "methodik": "Multizentrisches RCT an 19 US-Traumazentren. PatientInnen nach Osteosynthese einer OSG-Fraktur belasteten ab 2 oder ab 6 Wochen. Fixierte Syndesmosenverletzungen waren ausgeschlossen. Ko-primäre Endpunkte waren Reoperation wegen Komplikation und Rückkehr an den Arbeitsplatz.",
+   "ergebnisse": "418 PatientInnen. Reoperationen waren selten und gleich häufig (2,3 % früh vs. 3,4 % spät); die Frühbelastung war nicht unterlegen. Die Rückkehr an den Arbeitsplatz gelang nach median 54 vs. 69 Tagen; der Unterschied war nicht signifikant (HR 1,1; 95 %-KI 0,8–1,6).",
    "einordnung": "Nach stabiler Osteosynthese ohne Syndesmosenfixation kann ab 2 Wochen belastet werden. Mehr Komplikationen sind nicht zu erwarten. Ein schnellerer Wiedereinstieg in den Beruf ist allerdings nicht belegt.",
    "vergleich": [
     {
      "cite": "Bretherton et al. (WAX), Lancet 2024",
      "pmid": "38848738",
-     "text": "561 Patienten in 23 britischen Kliniken: Frühbelastung nicht unterlegen, OMAS nach 4 Monaten sogar besser (65,9 vs. 61,2), Komplikationen gleich. Bestätigend."
+     "text": "561 PatientInnen in 23 britischen Kliniken: Frühbelastung nicht unterlegen, OMAS nach 4 Monaten sogar besser (65,9 vs. 61,2), Komplikationen gleich. Bestätigend."
     },
     {
      "cite": "Dehghan et al., J Orthop Trauma 2016",
@@ -234,7 +234,7 @@
     {
      "cite": "Little et al., Foot Ankle Int 2013",
      "pmid": "23447507",
-     "text": "112 Patienten mit posterolateralem Zugang: Infektionsrate 4,4 %, Reoperationen 12,5 %. Vergleichbare Größenordnung."
+     "text": "112 PatientInnen mit posterolateralem Zugang: Infektionsrate 4,4 %, Reoperationen 12,5 %. Vergleichbare Größenordnung."
     },
     {
      "cite": "Herbosa et al., Foot Ankle Int 2023",
@@ -251,11 +251,11 @@
    "design": "systematische Übersicht und Metaanalyse",
    "link": "https://doi.org/10.1177/10711007251325841",
    "pmid": "40219867",
-   "kern": "Der primäre TTC-Nagel ist beim älteren Patienten eine vertretbare Alternative zur Plattenosteosynthese.",
+   "kern": "Der primäre TTC-Nagel ist bei älteren PatientInnen eine vertretbare Alternative zur Plattenosteosynthese.",
    "basis": "Volltext",
-   "methodik": "Systematische Übersicht und Metaanalyse nach PRISMA. Eingeschlossen wurden vergleichende Studien mit Patienten über 65 Jahren, TTC-Nagel vs. Plattenosteosynthese.",
-   "ergebnisse": "Fünf Studien mit 296 Patienten (127 Nagel, 169 Platte), darunter nur ein RCT. Oberflächliche Infektionen waren mit dem Nagel seltener (2,1 % vs. 10,2 %; RR 0,26). Tiefe Infektionen, Implantatversagen, Pseudarthrosen, Reoperationen (13,5 % vs. 16,8 %), Liegedauer und Rückkehr zur Mobilität unterschieden sich nicht. Funktionswerte wurden zu selten berichtet.",
-   "einordnung": "Bei fragilen Patienten mit kritischen Weichteilen, Diabetes oder Neuropathie ist der primäre TTC-Nagel eine vertretbare Alternative. Er erlaubt meist die sofortige Belastung. Offen bleibt, was die Überbrückung des Subtalargelenks langfristig bedeutet. Die Evidenz ist dünn.",
+   "methodik": "Systematische Übersicht und Metaanalyse nach PRISMA. Eingeschlossen wurden vergleichende Studien mit PatientInnen über 65 Jahren, TTC-Nagel vs. Plattenosteosynthese.",
+   "ergebnisse": "Fünf Studien mit 296 PatientInnen (127 Nagel, 169 Platte), darunter nur ein RCT. Oberflächliche Infektionen waren mit dem Nagel seltener (2,1 % vs. 10,2 %; RR 0,26). Tiefe Infektionen, Implantatversagen, Pseudarthrosen, Reoperationen (13,5 % vs. 16,8 %), Liegedauer und Rückkehr zur Mobilität unterschieden sich nicht. Funktionswerte wurden zu selten berichtet.",
+   "einordnung": "Bei fragilen PatientInnen mit kritischen Weichteilen, Diabetes oder Neuropathie ist der primäre TTC-Nagel eine vertretbare Alternative. Er erlaubt meist die sofortige Belastung. Offen bleibt, was die Überbrückung des Subtalargelenks langfristig bedeutet. Die Evidenz ist dünn.",
    "vergleich": [
     {
      "cite": "Georgiannos et al., Injury 2017",
@@ -265,7 +265,7 @@
     {
      "cite": "Willett et al. (AIM), JAMA 2016",
      "pmid": "27727383",
-     "text": "620 Patienten über 60 Jahre: eng anmodellierter Gips so gut wie Operation, mit weniger Infektionen. Erinnert daran, dass auch die konservative Therapie eine Alternative ist."
+     "text": "620 PatientInnen über 60 Jahre: eng anmodellierter Gips so gut wie Operation, mit weniger Infektionen. Erinnert daran, dass auch die konservative Therapie eine Alternative ist."
     }
    ]
   },
@@ -312,7 +312,7 @@
    "kern": "Infektionen nach OSG-Osteosynthese sind häufig und verschlechtern das Ergebnis deutlich. Am meisten bringt die Prävention: früh operieren, Antibiotikaprophylaxe richtig timen, Blutzucker einstellen.",
    "methodik": "Narrative Übersichtsarbeit ohne systematische Suche zu Definition, Häufigkeit, Risikofaktoren, Diagnostik, Therapie, Ergebnis und Prävention.",
    "ergebnisse": "Die Infektrate nach OSG-Osteosynthese liegt bei 1,5–17 %. Bei kompliziertem Diabetes erreicht sie bis 50 %, bei offener Fraktur 17 % tiefe Infektionen. Weitere Risikofaktoren sind Alter, Rauchen, Alkohol, Luxationsfraktur und lange Operationszeit. Diagnostisch zählt der CRP-Verlauf zwischen Tag 3 und 7, nicht der Einzelwert. Bei Revision sollen mindestens fünf tiefe Proben entnommen werden. Stabile Implantate mit Weichteildeckung können bleiben; Antibiotika meist 12 Wochen. Prävention: Operation innerhalb von 24 Stunden (Komplikationen 3,6 vs. 12,9 %), Cefazolin binnen 60 Minuten vor dem Schnitt, gute Blutzuckereinstellung.",
-   "einordnung": "Eine gute Checkliste für die Station: Risikopatienten erkennen, früh operieren, Prophylaxe richtig timen, bei Infekt strukturiert vorgehen. Grenzen: narrativ, ohne Qualitätsbewertung der Quellen. Die Antibiotika-Empfehlungen folgen niederländischen Leitlinien.",
+   "einordnung": "Eine gute Checkliste für die Station: RisikopatientInnen erkennen, früh operieren, Prophylaxe richtig timen, bei Infekt strukturiert vorgehen. Grenzen: narrativ, ohne Qualitätsbewertung der Quellen. Die Antibiotika-Empfehlungen folgen niederländischen Leitlinien.",
    "vergleich": [
     {
      "cite": "Metsemakers et al., Injury 2018",
@@ -322,7 +322,7 @@
     {
      "cite": "Ovaska et al., J Bone Joint Surg Am 2013",
      "pmid": "23426769",
-     "text": "1.923 Patienten: tiefe Infektion 6,8 %; Diabetes, Alkohol, Luxationsfraktur und falsch getimte Prophylaxe als Risikofaktoren. Bestätigend."
+     "text": "1.923 PatientInnen: tiefe Infektion 6,8 %; Diabetes, Alkohol, Luxationsfraktur und falsch getimte Prophylaxe als Risikofaktoren. Bestätigend."
     },
     {
      "cite": "Achá et al., Injury 2026 (in dieser Ausgabe)",
@@ -342,8 +342,8 @@
    "basis": "Volltext",
    "kern": "Die minimalinvasive Hallux-valgus-Chirurgie der 4. Generation ist der offenen Scarf-Akin-Osteotomie klinisch ebenbürtig. Bei schwerer Deformität ist sie womöglich überlegen, Langzeitdaten fehlen aber.",
    "methodik": "Narrative Übersichtsarbeit (Instructional Review): offene Scarf-Akin-Osteotomie im Vergleich mit der minimalinvasiven Technik (MIS) der 4. Generation.",
-   "ergebnisse": "Die 4. Generation nutzt eine extraartikuläre distale Querosteotomie mit Verschiebung und Derotation, fixiert mit zwei Schrauben, eine davon bikortikal. Die Lernkurve liegt bei 21–46 Fällen. Vergleichsstudien zeigen gleiche klinische und radiologische Ergebnisse; MIS bringt kleinere Narben und weniger frühe Schmerzen. Bei schwerer Deformität erreichen MIS-Serien einen HVA von 10–12° aus etwa 45°. Komplikationen sind bei MIS häufiger (16,6 % vs. 7–8 %), vor allem durch störende Schrauben.",
-   "einordnung": "MIS ist eine gleichwertige Alternative, sobald die Lernkurve absolviert ist. Vorteile zeigen sich vor allem bei schwerer Deformität und in der frühen Erholung. Dem stehen häufigere Materialentfernungen gegenüber. Die Autoren sind erfahrene MIS-Anwender mit offengelegten Industriekontakten; Langzeitdaten und RCTs fehlen weitgehend.",
+   "ergebnisse": "Die 4. Generation nutzt eine extraartikuläre distale Querosteotomie mit Verschiebung und Derotation, fixiert mit zwei Schrauben, eine davon bikortikal. Die Lernkurve liegt bei 21–46 Fällen. Vergleichsstudien zeigen gleiche klinische und radiologische Ergebnisse; MIS bringt kleinere Narben und weniger Schmerzen. Bei schwerer Deformität erreichen MIS-Serien einen HVA von 10–12° aus etwa 45°. Komplikationen sind bei MIS häufiger (16,6 % vs. 7–8 %), vor allem durch störende Schrauben.",
+   "einordnung": "MIS ist eine gleichwertige Alternative, sobald die Lernkurve absolviert ist. Vorteile zeigen sich vor allem bei schwerer Deformität und in der frühen Erholung. Dem stehen häufigere Materialentfernungen gegenüber. Die AutorInnen sind erfahrene MIS-AnwenderInnen mit offengelegten Industriekontakten; Langzeitdaten und RCTs fehlen weitgehend.",
    "vergleich": [
     {
      "cite": "Alimy et al. (u. a. H. Polzer), Clin Orthop Relat Res 2023",

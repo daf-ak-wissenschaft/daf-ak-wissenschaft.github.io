@@ -1,6 +1,6 @@
 {
- "version": "1.4",
- "stand": "13.12.2026",
+ "version": "1.5",
+ "stand": "16.12.2026",
  "titel": "So entsteht die Auswahl",
  "einleitung": "Einmal pro Quartal wählt der Arbeitskreis zwölf aktuelle Arbeiten aus: je vier aus Orthopädie, Traumatologie und den meistzitierten Arbeiten des Vorjahres. Der Ablauf folgt einem festen, schriftlich dokumentierten Protokoll.",
  "schritte": [
@@ -54,7 +54,7 @@
    "punkte": [
     "Zusammenfassung je Paper aus dem Volltext",
     "Methodik, Ergebnisse, Einordnung für die Praxis und vergleichbare Studien",
-    "Freigabe durch 2 von 3 Mitgliedern des Kernteams"
+    "Freigabe durch alle drei Mitglieder des Kernteams (mindestens 2 von 3)"
    ],
    "fuss": "ca. 1 Woche"
   },
@@ -127,7 +127,7 @@
      "Randomisierte kontrollierte Studien",
      "Metaanalysen und systematische Übersichten",
      "Prospektive Studien, z. B. Kohorten, Register und diagnostische Studien",
-     "Retrospektive Studien; unter 50 Patientinnen und Patienten nur bei seltenen Krankheitsbildern",
+     "Retrospektive Studien; unter 50 PatientInnen nur bei seltenen Krankheitsbildern",
      "Nicht berücksichtigt: Fallberichte, Editorials, narrative Übersichten, Labor- und Tierstudien"
     ]
    },

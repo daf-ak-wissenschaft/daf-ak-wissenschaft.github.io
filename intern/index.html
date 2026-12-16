@@ -928,8 +928,9 @@ function newsletterDocx(){
   const P = (inner, style) => `<w:p>${style ? `<w:pPr><w:pStyle w:val="${style}"/></w:pPr>` : ""}${inner}</w:p>`;
   const br = "<w:r><w:br/></w:r>";
   const isB = l => /^\s*[•\-–]\s/.test(l);
+  const runL = l => String(l).split(/(https?:\/\/\S+)/).map((part, i) => i % 2 ? link(part, part) : part ? run(part) : "").join("");
   const text = t => String(t).trim().split(/\n\s*\n/).map(block => { const out = []; let buf = [];
-    const flush = () => { if (buf.length) out.push(P(buf.map(l => run(l)).join(br))); buf = []; };
+    const flush = () => { if (buf.length) out.push(P(buf.map(l => runL(l)).join(br))); buf = []; };
     block.split("\n").forEach(l => { if (isB(l)) { flush(); out.push(P('<w:r><w:t>•</w:t><w:tab/></w:r>' + run(l.replace(/^\s*[•\-–]\s+/, "")), "Aufzaehlung")); } else buf.push(l); });
     flush(); return out.join(""); }).join("");
   const body = [];

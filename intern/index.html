@@ -652,9 +652,15 @@ async function fillAbstracts(){
   } catch(e) {}
   document.querySelectorAll("#redBody .pabs[data-pmid]").forEach(b => { const id = b.dataset.pmid; b.querySelector(".abstext").innerHTML = absCache[id] || `<p class="wait">Das Abstract konnte gerade nicht geladen werden. <a href="https://pubmed.ncbi.nlm.nih.gov/${esc(id)}/" target="_blank" rel="noopener">Auf PubMed lesen</a></p>`; });
 }
+let draftReq = null, DRAFT_STALE = false;
+const fetchDraft = () => draftReq || (draftReq = api("draft").finally(() => { draftReq = null; }));
+const draftKey = () => "draft:" + code + ":" + rslug();
 async function loadDraft(quiet){
+  const req = fetchDraft();
   await loadBase();
-  try { DRAFT = await api("draft"); } catch(e) { if (!quiet) $("redBody").innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+  if (!quiet && !DRAFT) { const c = store.get(draftKey(), null); if (c && c.fields) { DRAFT = c; DRAFT_STALE = true; renderDraft(); } }
+  const wasStale = DRAFT_STALE;
+  try { DRAFT = await req; DRAFT_STALE = false; store.set(draftKey(), DRAFT); if (wasStale) { renderDraft(); return; } } catch(e) { if (!quiet) $("redBody").innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
   renderDraft(quiet);
 }
 function fieldMeta(f, text){
@@ -672,10 +678,10 @@ function cmts(g){
     <div class="cadd"><input type="text" placeholder="Kommentar zu diesem Abschnitt" data-g="${esc(g)}"><button type="button" data-g="${esc(g)}">Senden</button></div></details>`;
 }
 function renderDraft(quiet){
-  const d = DRAFT; roDraft = d.locked || phase !== "Redaktion";
+  const d = DRAFT; roDraft = d.locked || phase !== "Redaktion" || DRAFT_STALE;
   $("redTitle").textContent = "Newsletter-Entwurf";
-  $("redState").textContent = d.locked ? "freigegeben" : "";
-  $("redBanner").hidden = !roDraft;
+  $("redState").textContent = d.locked ? "freigegeben" : DRAFT_STALE ? "wird aktualisiert …" : "";
+  $("redBanner").hidden = !(d.locked || phase !== "Redaktion");
   $("redBanner").textContent = d.locked ? "Freigegeben – die Bearbeitung ist gesperrt. Claude erstellt jetzt die Endfassung." : "Der Entwurf ist noch nicht zur Bearbeitung freigeschaltet.";
   if (quiet && document.activeElement && document.activeElement.closest && document.activeElement.closest("#redBody")) {
     d.fields.forEach(f => { const el = document.querySelector(`#redBody .ed[data-key="${CSS.escape(f.key)}"]`);
@@ -990,6 +996,14 @@ $("apprBtn").addEventListener("click", async () => {
   else if (!DEMO && store.get("code", null)) history.replaceState(null, "", location.pathname + "?k=" + encodeURIComponent(store.get("code")) + location.hash);
   code = DEMO ? "demo" : (qk || store.get("code", null));
   if (!code) { showView(); return; }
+  const cachedMe = DEMO ? null : store.get("me:" + code, null);
+  if (cachedMe && cachedMe.role === "Kernteam" && (cachedMe.phase === "Redaktion" || cachedMe.phase === "Fertig")) fetchDraft().catch(() => {});
+  if (cachedMe) {
+    me = cachedMe; setupMe();
+    api("me").then(fresh => { store.set("me:" + code, fresh); if (JSON.stringify(fresh) !== JSON.stringify(cachedMe)) { me = fresh; setupMe(); } })
+      .catch(e => { if (e.data && e.data.error === "Ungültiger Link") { store.set("me:" + code, null); store.set("code", null); location.reload(); } });
+    return;
+  }
   for (let i = 0; i < 3 && !me; i++) {
     try { me = await api("me"); }
     catch(e) {
@@ -998,6 +1012,10 @@ $("apprBtn").addEventListener("click", async () => {
     }
   }
   if (!me) { $("gateH").textContent = "Die Verbindung hat gerade nicht geklappt."; $("gateP").innerHTML = 'Dein Link ist in Ordnung. Bitte <a href="javascript:location.reload()">die Seite neu laden</a> oder es in ein paar Minuten noch einmal versuchen.'; showView(); return; }
+  if (!DEMO) store.set("me:" + code, me);
+  setupMe();
+})();
+function setupMe(){
   if (me.deadline) $("deadline").textContent = fmtDate(me.deadline);
   const end = new Date(String(me.deadline||DATA.meta.deadline).slice(0,10)+"T23:59:59");
   closed = me.round !== DATA.meta.round ? false : Date.now() > end.getTime();
@@ -1014,9 +1032,10 @@ $("apprBtn").addEventListener("click", async () => {
   sel = new Set(submitted || store.get("sel:"+code+":"+DATA.meta.round, []));
   all(); renderProps(); showView();
   if (!GES) loadGes();
-  if (me.role==="Kernteam" && !DEMO) api("kandidaten", {data: DATA}).catch(()=>{});
-  $("gname").value = me.name; $("partnerForm").addEventListener("reset", () => setTimeout(() => { $("gname").value = me.name; }, 0));
-})();
+  if (me.role==="Kernteam" && !DEMO && (phase === "Abstimmung" || phase === "Prüfung") && !setupMe.sent) { setupMe.sent = true; api("kandidaten", {data: DATA}).catch(()=>{}); }
+  $("gname").value = me.name;
+  if (!setupMe.bound) { setupMe.bound = true; $("partnerForm").addEventListener("reset", () => setTimeout(() => { $("gname").value = me.name; }, 0)); }
+}
 }
 </script>
 </body>

@@ -97,6 +97,22 @@
    "text": "Prof. Dr. med. Sebastian Baumbach · OrthoPlus München / LMU München"
   },
   {
+   "key": "s3.titel",
+   "group": "Studiengesuche · Osteosynthetische Versorgung der minimalinvasiven Chevron-/Akin-Osteotomie (MICA) mit einer Schraube? – eine vergleichende, prospektive Studie",
+   "label": "Titel des Gesuchs",
+   "rows": 2,
+   "link": "https://daf-ak-wissenschaft.github.io/#studiengesuche",
+   "text": "Osteosynthetische Versorgung der minimalinvasiven Chevron-/Akin-Osteotomie (MICA) mit einer Schraube? – eine vergleichende, prospektive Studie"
+  },
+  {
+   "key": "s3.wer",
+   "group": "Studiengesuche · Osteosynthetische Versorgung der minimalinvasiven Chevron-/Akin-Osteotomie (MICA) mit einer Schraube? – eine vergleichende, prospektive Studie",
+   "label": "Antragsteller",
+   "rows": 1,
+   "link": "https://daf-ak-wissenschaft.github.io/#studiengesuche",
+   "text": "Annalena Becker · Universitätsklinik für Orthopädie, Pius-Hospital Oldenburg"
+  },
+  {
    "key": "pintro",
    "group": "Paper Picks",
    "label": "Paper Picks: Einleitung",

@@ -304,6 +304,21 @@ dd .edw:focus-within>.edmeta,dd .edw.show>.edmeta{display:flex}
 #redBody.clean .cm,#redBody.clean .edmeta{display:none!important}
 #redBody.clean .ed.chg{box-shadow:none}
 #redBody.clean .ed:hover{background:none;box-shadow:none}
+body:has(#v-redaktion.on) .wrap{max-width:1440px}
+body:has(#v-redaktion.on) .nl:has(.pabs){max-width:1320px}
+.nl:has(.pabs) .nls:not([data-sec=picks]),.nl:has(.pabs) .nlsub{max-width:800px}
+.diffw{display:block;font-size:14px;line-height:1.55;margin:6px 0 4px;padding:8px 10px;border-left:3px solid var(--blue2);background:light-dark(#f6f9fc,#121e2e);white-space:pre-wrap;font-weight:400;font-style:normal;color:var(--ink)}
+.diffw .dh{display:block;font-size:12.5px;color:var(--mute);margin-bottom:3px}
+.diffw del{color:light-dark(#b00020,#ff8a8a);text-decoration:line-through}
+.diffw ins{color:light-dark(#0a6b2f,#7be09a);text-decoration:underline;text-decoration-thickness:2px;background:light-dark(#e9f7ee,#13301f)}
+#redBody.nodiff .diffw,#redBody.clean .diffw{display:none}
+.nlpap.wa{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px 28px;align-items:start}
+.nlpap.wa>.pl{min-width:0}
+.pabs{font-size:14px;line-height:1.55;background:var(--panel);padding:12px 14px;border-radius:6px;position:sticky;top:12px;max-height:80vh;overflow:auto}
+.pabs h5{margin:0 0 6px;font-size:13px;color:var(--blue);text-transform:uppercase;letter-spacing:.03em}
+.pabs p{margin:0 0 6px}
+#redBody.clean .pabs{display:none}#redBody.clean .nlpap.wa{display:block}
+@media(max-width:1000px){.nlpap.wa{display:block}.pabs{position:static;max-height:none;margin-top:10px}}
 .tbnote{background:var(--panel);border-left:4px solid var(--blue);padding:10px 14px;margin:0 0 14px;font-size:15px}
 .approve{margin-top:36px;background:var(--panel);padding:18px 20px;display:grid;gap:10px}
 .approve h3{font-size:20px;color:var(--blue)}
@@ -323,7 +338,7 @@ dd .edw:focus-within>.edmeta,dd .edw.show>.edmeta{display:flex}
   <div class="res-head"><h2 id="redTitle">Newsletter-Entwurf</h2><div class="turn" id="redState"></div><button class="btn" id="docxBtn" type="button">Als Word herunterladen</button></div>
   <div id="redBanner" class="closed" hidden></div>
   <p class="lead">Bitte lest und bearbeitet alle Texte – jede Rückmeldung von euch dreien zählt. Oben der Newsletter, darunter je Paper die Texte für die öffentliche Seite. Zum Ändern einfach in einen Text klicken und lostippen – beim Klick daneben wird automatisch gespeichert. Die Seite zeigt alle 45 Sekunden die Änderungen der anderen; geänderte Texte sind links markiert. Nach jeder Änderung muss neu freigegeben werden.</p>
-  <label class="cleanv"><input type="checkbox" id="cleanView"> Ansicht ohne Bearbeitungshinweise</label>
+  <label class="cleanv"><input type="checkbox" id="diffView" checked> Änderungen anzeigen</label> <label class="cleanv"><input type="checkbox" id="cleanView"> Ansicht ohne Bearbeitungshinweise</label>
   <div id="redBody"><p style="color:var(--mute)">Lade …</p></div>
   <div class="approve">
     <h3>Freigabe</h3>
@@ -598,7 +613,47 @@ const PHOLD = {intro:"Einleitung schreiben …", news:"Neuigkeiten aus dem Arbei
 const multi = k => ["intro","news","studien","schluss","pintro"].includes(k) || /^(n\d+\.text|u\d+\.info)$/.test(k);
 let roDraft = false;
 const edText = el => el.innerText.replace(/ /g," ").replace(/\n+$/,"");
+let BASE = null, PMID = null;
+const rslug = () => String(me.round || DATA.meta.round || "").replace("/", "-");
+async function loadBase(){
+  if (BASE) return;
+  try { const j = await (await fetch(DEMO ? "demo-entwurf.json" : `entwurf-${rslug()}.json`, {cache:"no-store"})).json(); BASE = {}; j.fields.forEach(f => BASE[f.key] = f.text); } catch(e) { BASE = {}; }
+  try { const j = await (await fetch(`../picks/${rslug()}.json`, {cache:"no-store"})).json(); PMID = {}; (j.papers||[]).forEach(p => PMID[p.id] = p.pmid); } catch(e) { PMID = {}; }
+}
+function diffHtml(a, b){
+  const A = a.match(/\s+|[^\s]+/g) || [], B = b.match(/\s+|[^\s]+/g) || [];
+  const n = A.length, m = B.length, L = Array.from({length:n+1}, () => new Uint16Array(m+1));
+  for (let i = n-1; i >= 0; i--) for (let j = m-1; j >= 0; j--) L[i][j] = A[i]===B[j] ? L[i+1][j+1]+1 : Math.max(L[i+1][j], L[i][j+1]);
+  let i = 0, j = 0, out = "", del = "", ins = "";
+  const flush = () => { if (del) out += `<del>${esc(del)}</del>`; if (ins) out += `<ins>${esc(ins)}</ins>`; del = ins = ""; };
+  while (i < n && j < m) { if (A[i]===B[j]) { flush(); out += esc(A[i]); i++; j++; } else if (L[i+1][j] >= L[i][j+1]) del += A[i++]; else ins += B[j++]; }
+  while (i < n) del += A[i++]; while (j < m) ins += B[j++]; flush();
+  return out;
+}
+function diffBlock(f){
+  const o = BASE && BASE[f.key];
+  if (o == null || o === f.text) return "";
+  return `<span class="dh">Änderungen gegenüber dem Vorschlag von Claude${f.by?` · zuletzt <b>${esc(f.by)}</b>, ${esc(f.at)}`:""}</span>${diffHtml(o, f.text)}`;
+}
+function updDiff(f){
+  const w = document.querySelector(`#redBody .edw[data-for="${CSS.escape(f.key)}"]`); if (!w) return;
+  let d = w.querySelector(":scope > .diffw"); const h = diffBlock(f);
+  if (!h) { if (d) d.remove(); return; }
+  if (!d) { d = document.createElement("span"); d.className = "diffw"; w.appendChild(d); }
+  d.innerHTML = h;
+}
+async function fillAbstracts(){
+  const ids = [...document.querySelectorAll("#redBody .pabs[data-pmid]")].map(e => e.dataset.pmid).filter(id => id && !absCache[id]);
+  if (ids.length) try {
+    const r = await fetch(`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=${ids.join(",")}&retmode=xml`);
+    const xml = new DOMParser().parseFromString(await r.text(), "text/xml");
+    xml.querySelectorAll("PubmedArticle").forEach(a => { const id = a.querySelector("MedlineCitation > PMID")?.textContent; const parts = [...a.querySelectorAll("Abstract > AbstractText")];
+      if (id && parts.length) absCache[id] = parts.map(x => `<p>${x.getAttribute("Label")?`<b>${esc(x.getAttribute("Label"))}:</b> `:""}${esc(x.textContent)}</p>`).join(""); });
+  } catch(e) {}
+  document.querySelectorAll("#redBody .pabs[data-pmid]").forEach(b => { const id = b.dataset.pmid; b.querySelector(".abstext").innerHTML = absCache[id] || `<p class="wait">Das Abstract konnte gerade nicht geladen werden. <a href="https://pubmed.ncbi.nlm.nih.gov/${esc(id)}/" target="_blank" rel="noopener">Auf PubMed lesen</a></p>`; });
+}
 async function loadDraft(quiet){
+  await loadBase();
   try { DRAFT = await api("draft"); } catch(e) { if (!quiet) $("redBody").innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
   renderDraft(quiet);
 }
@@ -608,7 +663,7 @@ function fieldMeta(f, text){
 }
 function ed(f, tag, cls){
   const cn = ["ed", cls||"", f.by?"chg":""].join(" ").trim();
-  return `<span class="edw" data-for="${esc(f.key)}"><${tag} class="${cn}" data-key="${esc(f.key)}" data-version="${f.version}" data-ph="${esc(PHOLD[f.key]||"Text eingeben …")}" role="textbox" aria-label="${esc(f.label)}" ${multi(f.key)?'aria-multiline="true"':""} ${roDraft?"":'contenteditable="true" spellcheck="true"'}>${esc(f.text)}</${tag}><span class="edmeta">${fieldMeta(f)}</span><span class="fconf"></span></span>`;
+  return `<span class="edw" data-for="${esc(f.key)}"><${tag} class="${cn}" data-key="${esc(f.key)}" data-version="${f.version}" data-ph="${esc(PHOLD[f.key]||"Text eingeben …")}" role="textbox" aria-label="${esc(f.label)}" ${multi(f.key)?'aria-multiline="true"':""} ${roDraft?"":'contenteditable="true" spellcheck="true"'}>${esc(f.text)}</${tag}><span class="edmeta">${fieldMeta(f)}</span><span class="fconf"></span>${(()=>{const h=diffBlock(f);return h?`<span class="diffw">${h}</span>`:""})()}</span>`;
 }
 function cmts(g){
   const cm = DRAFT.comments.filter(c => c.key==="grp:"+g);
@@ -624,7 +679,7 @@ function renderDraft(quiet){
   $("redBanner").textContent = d.locked ? "Freigegeben – die Bearbeitung ist gesperrt. Claude erstellt jetzt die Endfassung." : "Der Entwurf ist noch nicht zur Bearbeitung freigeschaltet.";
   if (quiet && document.activeElement && document.activeElement.closest && document.activeElement.closest("#redBody")) {
     d.fields.forEach(f => { const el = document.querySelector(`#redBody .ed[data-key="${CSS.escape(f.key)}"]`);
-      if (el && el!==document.activeElement && el.dataset.dirty!=="1" && edText(el)!==f.text) { el.textContent=f.text; el.dataset.version=f.version; el.classList.toggle("chg", !!f.by); el.parentElement.querySelector(".edmeta").innerHTML=fieldMeta(f); } });
+      if (el && el!==document.activeElement && el.dataset.dirty!=="1" && edText(el)!==f.text) { el.textContent=f.text; el.dataset.version=f.version; el.classList.toggle("chg", !!f.by); el.parentElement.querySelector(".edmeta").innerHTML=fieldMeta(f); updDiff(f); } });
     renderApprove(); return;
   }
   const by = k => d.fields.find(f => f.key===k);
@@ -638,16 +693,17 @@ function renderDraft(quiet){
     studien: by("studien") ? sec("studien", ed(by("studien"),"div","nlp") + numbered("s").map(i => { const t = by(`s${i}.titel`), w = by(`s${i}.wer`); return `<article class="nlpap">${t?ed(t,"h4","nlt"):""}<div class="nlcite">${w?ed(w,"span","nll"):""}</div>${(t&&t.link)?`<div class="nlcite"><a href="${esc(safeUrl(t.link))}" target="_blank" rel="noopener">Details auf der Seite ↗</a></div>`:""}</article>`; }).join(""), by("studien").group) : "",
     picks: papers.length ? sec("picks", `<p class="nlsub">Die Kernaussage steht im Newsletter, alle Abschnitte erscheinen auf der <a href="../?r=${esc(String(me.round||DATA.meta.round||"").replace("/","-"))}" target="_blank" rel="noopener">öffentlichen Seite ↗</a>. ${papers.length} Arbeiten, ausgewählt vom Arbeitskreis – je Kategorie die vier mit den meisten Stimmen.</p>${by("pintro")?ed(by("pintro"),"div","nlp"):""}` +
       ["A","B","C"].map(c => { const ps = papers.filter(p=>p.id[0]===c); if (!ps.length) return "";
-        return `<h3 class="nlc">${CATN[c]}</h3>` + ps.map(p => `<article class="nlpap">
+        return `<h3 class="nlc">${CATN[c]}</h3>` + ps.map(p => `<article class="nlpap${PMID&&PMID[p.id]?" wa":""}"><div class="pl">
           ${p.f.titel?ed(p.f.titel,"h4","nlt"):""}
           <p class="nlcite">${esc(p.group.split(" · ").slice(1).join(" · "))}${p.link?` · <a href="${esc(safeUrl(p.link))}" target="_blank" rel="noopener">Zum Paper ↗</a>`:""}</p>
           <dl>${LINE.filter(([k])=>p.f[k]).map(([k,l])=>`<dt>${l}</dt><dd>${ed(p.f[k],"span","nll")}</dd>`).join("")}</dl>
-          ${cmts(p.group)}</article>`).join(""); }).join("")) : "",
+          ${cmts(p.group)}</div>${PMID&&PMID[p.id]?`<aside class="pabs" lang="en" data-pmid="${esc(PMID[p.id])}"><h5>Original-Abstract (PubMed ${esc(PMID[p.id])})</h5><div class="abstext">${absCache[PMID[p.id]]||'<p class="wait">Abstract wird geladen …</p>'}</div></aside>`:""}</article>`).join(""); }).join("")) : "",
     schluss: by("schluss") ? sec("schluss", ed(by("schluss"),"div","nlp") + numbered("u").map(i => `<div class="nlsig">${by(`u${i}.name`)?ed(by(`u${i}.name`),"div","nlsn"):""}${by(`u${i}.info`)?ed(by(`u${i}.info`),"div","nlp"):""}</div>`).join("") + (by("ende")?ed(by("ende"),"div","nlp nlend"):""), by("schluss").group) : "",
   };
   $("redBody").classList.toggle("ro", roDraft);
+  $("redBody").classList.toggle("nodiff", !$("diffView").checked);
   $("redBody").innerHTML = `<div class="nl"><header class="nlhead"><div><b>D.A.F.</b> · Arbeitskreis Wissenschaft</div><div class="nlis">Newsletter ${esc(me.round||DATA.meta.round||"")}</div></header><div class="nlbody">${ORDER.map(k=>parts[k]).join("")}</div></div>`;
-  renderApprove();
+  renderApprove(); fillAbstracts();
 }
 function renderApprove(){
   const d = DRAFT, mine = d.approvals.some(a => a.name===me.name);
@@ -665,7 +721,7 @@ async function saveField(el, force){
     const r = await api("save", {key, text, version: Number(el.dataset.version)});
     Object.assign(f, {text, version: r.version, by: r.by, at: r.at});
     el.dataset.version = r.version; el.dataset.dirty = ""; el.classList.add("chg"); conf.innerHTML = "";
-    meta.innerHTML = fieldMeta(f) + '<span class="ok">gespeichert</span>';
+    meta.innerHTML = fieldMeta(f) + '<span class="ok">gespeichert</span>'; updDiff(f);
     setTimeout(() => { if (!w.contains(document.activeElement)) w.classList.remove("show"); }, 2500);
     if (r.approvalsReset) { DRAFT.approvals = []; renderApprove(); $("apprMsg").textContent = "Nach dieser Änderung muss der Entwurf neu freigegeben werden."; }
   } catch(e) {
@@ -840,6 +896,7 @@ $("redBody").addEventListener("click", async e => {
 });
 $("redBody").addEventListener("keydown", e => { if (e.key==="Enter" && e.target.matches(".cadd input")) { e.preventDefault(); e.target.parentElement.querySelector("button").click(); } });
 $("cleanView").addEventListener("change", e => $("redBody").classList.toggle("clean", e.target.checked));
+$("diffView").addEventListener("change", e => $("redBody").classList.toggle("nodiff", !e.target.checked));
 /* ---------- Newsletter als Word-Datei (so, wie ihn das Sekretariat bekommt) ---------- */
 const PUB = "https://daf-ak-wissenschaft.github.io/";
 function crc32(b){ let c, t = crc32.t; if (!t) { t = crc32.t = []; for (let n = 0; n < 256; n++) { c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } } c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = t[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
